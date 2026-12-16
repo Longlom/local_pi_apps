@@ -1,0 +1,27 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0d1741; color: #e8ecf8; font: 16px/1.45 system-ui, sans-serif; }
+a { color: #e0b44c; }
+.top { position: sticky; top: 0; z-index: 5; background: #0d1741ee; padding: 10px 12px; border-bottom: 1px solid #ffffff1f; }
+.filters { display: flex; gap: 6px; }
+.filters input { flex: 1; min-width: 0; }
+.meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 14px; }
+.meta form { margin: 0; }
+input, select, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #ffffff33; background: #ffffff12; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+.banner { padding: 10px 12px; font-size: 14px; }
+.banner.red { background: #8b1c1c; }
+.banner.yellow { background: #6b5a10; }
+main { max-width: 720px; margin: 0 auto; padding: 12px; }
+.note { opacity: .7; }
+.card { background: #ffffff12; border: 1px solid #ffffff1f; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+.card-head { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; opacity: .9; }
+.status-form { display: flex; gap: 6px; margin: 8px 0; }
+.status-form button.active { background: #c9941a; color: #0d1741; border-color: #c9941a; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.thumbs img { height: 110px; width: auto; max-width: 100%; border-radius: 6px; display: block; }
+.links { padding-left: 18px; overflow-wrap: anywhere; }
+.actions { display: flex; gap: 8px; }
+footer { text-align: center; opacity: .6; font-size: 13px; padding: 16px; }

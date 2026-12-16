@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVN updates</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <form method="get" action="/" class="filters">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search text">
+    <select name="status" onchange="this.form.submit()">
+      {% for v in views %}<option value="{{ v }}"{% if v == status %} selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select>
+    <button type="submit">Search</button>
+  </form>
+  <div class="meta">
+    <span>{% if last_ok %}last collected {{ last_ok }} ✓{% else %}never collected{% endif %}</span>
+    <form method="post" action="/collect"><button type="submit"{% if holder %} disabled{% endif %}>Collect now</button></form>
+  </div>
+</header>
+
+{% if login_error %}
+<div class="banner red">VK login expired. From SSH run: /opt/rasp/apps/avn-updates/login.sh — then log in over VNC at 192.168.3.42:5900</div>
+{% endif %}
+{% if holder == "collector" %}<div class="banner yellow">Collect is running</div>
+{% elif holder %}<div class="banner yellow">Login window open</div>{% endif %}
+{% if gap_possible %}<div class="banner yellow">Last collect may have missed posts (gap_possible)</div>{% endif %}
+
+<main>
+  {% if total > shown %}<p class="note">Showing newest {{ shown }} of {{ total }} posts.</p>{% endif %}
+  {% if not posts %}<p class="note">No posts.</p>{% endif %}
+  {% for p in posts %}
+  <article class="card" id="post-{{ p.post_id }}">
+    <div class="card-head">
+      <span class="date">{{ p.date | fmt_ts }}</span>
+      <span>♥ {{ p.likes }}</span>
+      <span>👁 {{ p.views }}</span>
+      <a href="{{ p.vk_url }}" target="_blank" rel="noopener">open on VK ↗</a>
+    </div>
+    <form method="post" action="/posts/{{ p.post_id }}/status" class="status-form">
+      <input type="hidden" name="q" value="{{ q }}">
+      <input type="hidden" name="view" value="{{ status }}">
+      {% for s in ("new", "used", "skipped") %}
+      <button type="submit" name="status" value="{{ s }}" class="{% if p.status == s %}active{% endif %}">{{ s }}</button>
+      {% endfor %}
+    </form>
+    {% if p.text %}<div class="text" data-copy-text>{{ p.text | linkify }}</div>{% endif %}
+    {% if p.images %}
+    <div class="thumbs">
+      {% for im in p.images %}
+        {% if im.local_path %}
+        <a href="/images/{{ im.local_path }}" target="_blank" rel="noopener"><img src="/images/{{ im.local_path }}" loading="lazy" alt=""></a>
+        {% else %}
+        <a class="noimg" href="{{ im.vk_url }}" target="_blank" rel="noopener">image ↗</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if p.links %}
+    <ul class="links">
+      {% for l in p.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener" data-copy-link>{{ l.title or l.url }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+    <div class="actions">
+      <button type="button" data-action="copy-text">Copy text</button>
+      <button type="button" data-action="copy-links">Copy links</button>
+    </div>
+  </article>
+  {% endfor %}
+</main>
+<footer>Images: {{ images_size }}</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
