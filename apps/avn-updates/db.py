@@ -153,6 +153,11 @@ def recent_errors(conn: sqlite3.Connection, before_run_id: int, n: int) -> list:
     return [r["error"] for r in rows]
 
 
+def has_run_error_since(conn: sqlite3.Connection, error: str, since: int) -> bool:
+    return conn.execute("SELECT 1 FROM runs WHERE error=? AND started_at>=? LIMIT 1",
+                        (error, since)).fetchone() is not None
+
+
 def last_run(conn: sqlite3.Connection) -> sqlite3.Row | None:
     return conn.execute("SELECT * FROM runs ORDER BY id DESC LIMIT 1").fetchone()
 
@@ -161,7 +166,8 @@ def last_ok_run(conn: sqlite3.Connection) -> sqlite3.Row | None:
     return conn.execute("SELECT * FROM runs WHERE ok=1 ORDER BY id DESC LIMIT 1").fetchone()
 
 
-def list_posts(conn: sqlite3.Connection, q: str = "", status: str = "new") -> list[dict]:
+def list_posts(conn: sqlite3.Connection, q: str = "", status: str = "new",
+               limit: int | None = None) -> list[dict]:
     sql = ("SELECT post_id, owner_id, date, text, vk_url, likes, views, reposts, comments,"
            " is_repost, is_pinned, status, note, first_seen, last_seen FROM posts")
     args: list = []
@@ -175,6 +181,8 @@ def list_posts(conn: sqlite3.Connection, q: str = "", status: str = "new") -> li
         if needle and needle not in (row["text"] or "").casefold():
             continue
         posts.append(dict(row))
+    if limit is not None:
+        posts = posts[:limit]  # slice before loading images/links
     for post in posts:
         post["images"] = [dict(r) for r in conn.execute(
             "SELECT position, vk_url, width, height, kind, local_path FROM images"

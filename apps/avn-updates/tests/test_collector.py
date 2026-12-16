@@ -229,6 +229,15 @@ class _Handler(http.server.BaseHTTPRequestHandler):
 
 
 class ImageTests(unittest.TestCase):
+    def test_download_rejects_non_http_schemes(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "src.jpg"
+            src.write_bytes(b"x")
+            dest = Path(d) / "o" / "0.jpg"
+            self.assertFalse(download_image(src.as_uri(), dest))
+            self.assertFalse(download_image("ftp://example.com/a.jpg", dest))
+            self.assertFalse(dest.exists())
+
     def test_download_image_writes_file(self):
         srv = http.server.HTTPServer(("127.0.0.1", 0), _Handler)
         threading.Thread(target=srv.serve_forever, daemon=True).start()

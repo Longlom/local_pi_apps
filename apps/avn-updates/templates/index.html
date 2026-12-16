@@ -26,10 +26,11 @@
 {% endif %}
 {% if holder == "collector" %}<div class="banner yellow">Collect is running</div>
 {% elif holder %}<div class="banner yellow">Login window open</div>{% endif %}
-{% if gap_possible %}<div class="banner yellow">Last collect may have missed posts (gap_possible)</div>{% endif %}
+{% if problem %}<div class="banner yellow">Collector problem: {{ problem.error }} (last OK run {{ problem.last_ok }})</div>{% endif %}
+{% if gap_possible %}<div class="banner yellow">A collect in the last 24 h may have missed posts (gap_possible)</div>{% endif %}
 
 <main>
-  {% if total > shown %}<p class="note">Showing newest {{ shown }} of {{ total }} posts.</p>{% endif %}
+  {% if truncated %}<p class="note">Showing newest {{ shown }} posts; more match.</p>{% endif %}
   {% if not posts %}<p class="note">No posts.</p>{% endif %}
   {% for p in posts %}
   <article class="card" id="post-{{ p.post_id }}">
@@ -37,7 +38,7 @@
       <span class="date">{{ p.date | fmt_ts }}</span>
       <span>♥ {{ p.likes }}</span>
       <span>👁 {{ p.views }}</span>
-      <a href="{{ p.vk_url }}" target="_blank" rel="noopener">open on VK ↗</a>
+      {% if p.vk_url is http_url %}<a href="{{ p.vk_url }}" target="_blank" rel="noopener">open on VK ↗</a>{% endif %}
     </div>
     <form method="post" action="/posts/{{ p.post_id }}/status" class="status-form">
       <input type="hidden" name="q" value="{{ q }}">
@@ -52,7 +53,7 @@
       {% for im in p.images %}
         {% if im.local_path %}
         <a href="/images/{{ im.local_path }}" target="_blank" rel="noopener"><img src="/images/{{ im.local_path }}" loading="lazy" alt=""></a>
-        {% else %}
+        {% elif im.vk_url is http_url %}
         <a class="noimg" href="{{ im.vk_url }}" target="_blank" rel="noopener">image ↗</a>
         {% endif %}
       {% endfor %}
@@ -60,7 +61,7 @@
     {% endif %}
     {% if p.links %}
     <ul class="links">
-      {% for l in p.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener" data-copy-link>{{ l.title or l.url }}</a></li>{% endfor %}
+      {% for l in p.links %}<li>{% if l.url is http_url %}<a href="{{ l.url }}" target="_blank" rel="noopener" data-copy-link>{{ l.title or l.url }}</a>{% else %}<span>{{ l.title or l.url }}</span>{% endif %}</li>{% endfor %}
     </ul>
     {% endif %}
     <div class="actions">

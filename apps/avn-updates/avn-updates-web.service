@@ -5,8 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/rasp/apps/avn-updates
-ExecStart=/opt/rasp/apps/avn-updates/run-web.sh
+WorkingDirectory=@APP_DIR@
+ExecStart=@APP_DIR@/run-web.sh
 Restart=always
 RestartSec=3
 

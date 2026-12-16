@@ -63,7 +63,7 @@ Collect posts from the VKontakte group **Being a DIK | Summer's Gone | vnBlog** 
 - **Quiet hours:** LAN web apps stop at 01:00 and start at 08:00 (Moscow time).
 - **Repo pattern:**
   - Each app lives in `apps/<name>/` with `install.sh`, `run.sh`, `*.service`, `config.env.example` and a gitignored `data/`.
-  - It's installed under `/opt/rasp/apps/<name>` and routed by Caddy through an mDNS name.
+  - It's installed under `/home/longlom/rasp/apps/<name>` and routed by Caddy through an mDNS name.
   - The budget app is FastAPI + Jinja + SQLite, with no login.
 
 ## Approaches considered
@@ -78,7 +78,7 @@ The official VK API with a user token was dropped: the user couldn't get a token
 
 ### App layout
 
-The repo folder is `apps/avn-updates/`, installed to `/opt/rasp/apps/avn-updates`:
+The repo folder is `apps/avn-updates/`, installed to `/home/longlom/rasp/apps/avn-updates`:
 
 - `collector.py`: one run (algorithm below).
 - `login.py` + `login.sh`: open a headed window of the same profile on the Pi's desktop. `login.sh` sets `WAYLAND_DISPLAY=wayland-0` and `XDG_RUNTIME_DIR=/run/user/1000`, and Chromium gets `--ozone-platform=wayland`. The user logs in over VNC and closes the window.
@@ -102,6 +102,7 @@ The repo folder is `apps/avn-updates/`, installed to `/opt/rasp/apps/avn-updates
    - Pinned posts are ignored when deciding to stop. A pinned post is still saved if it's new.
    - Wait 3–6 s at random between scrolls.
    - A safety cap of **20 pages (200 posts)** applies. Hitting it records a `gap_possible` warning, which the page shows.
+   - If paging ends early (the fetcher runs out of pages although the last page still held only newer posts), the run records `incomplete` (`ok=0`) and saves nothing, so the next run retries from the same newest id. After 3 consecutive `incomplete` runs the posts are saved and the run records `ok=1`, `gap_possible`. A `wall.get` error response records `captcha` (error_code 14) or `vk_error`; unexpected exceptions record `network` (timeouts, connection errors) or `internal`.
 4. Upsert every non-pinned post with `id > last_id`, and the pinned post if new. Download missing images. Record the run.
 
 ### Data
@@ -111,7 +112,7 @@ The repo folder is `apps/avn-updates/`, installed to `/opt/rasp/apps/avn-updates
 | `posts` | `post_id` PK, `owner_id`, `date`, `text`, `vk_url` (`https://vk.ru/wall-192514672_<id>`), `likes`, `views`, `reposts`, `comments`, `is_repost`, `is_pinned`, `status` (`new`/`used`/`skipped`, default `new`), `note`, `first_seen`, `last_seen`, `raw_json` |
 | `images` | `post_id`, `position`, `vk_url`, `width`, `height`, `kind` (`photo`/`link`/`video_preview`), `local_path`, `downloaded_at` |
 | `links` | `post_id`, `url`, `source` (`text`/`attachment`/`vk_markup`/`repost`/`video`), `title` |
-| `runs` | `started_at`, `finished_at`, `ok`, `pages`, `posts_new`, `images_new`, `error` (`login_expired`, `no_wall_data`, `captcha`, `network`, `busy`, `gap_possible`, other) |
+| `runs` | `started_at`, `finished_at`, `ok`, `pages`, `posts_new`, `images_new`, `error` (`login_expired`, `no_wall_data`, `captcha`, `vk_error`, `network`, `internal`, `busy`, `incomplete`, `gap_possible`, other) |
 
 `raw_json` keeps the original item, so fields can be added later without collecting again. A post that appears again (for example, the pinned one) updates its text, counts and `last_seen`, never its `status` or `note`.
 
@@ -138,7 +139,7 @@ The repo folder is `apps/avn-updates/`, installed to `/opt/rasp/apps/avn-updates
 ### Login health
 
 - If the page lands on a login URL, or no `wall.get` data appears, the run records `login_expired` or `no_wall_data` and changes nothing.
-- The page then shows a red banner with the fix: from SSH, run `/opt/rasp/apps/avn-updates/login.sh`, then log in over VNC at `192.168.3.42:5900`.
+- The page then shows a red banner with the fix: from SSH, run `/home/longlom/rasp/apps/avn-updates/login.sh`, then log in over VNC at `192.168.3.42:5900`.
 
 ### Web page (`avn-updates.local`)
 
@@ -172,7 +173,7 @@ Keep posts and images forever. At about 10 posts a day this is roughly 10–20 G
   - strip `profiles`, `access_key`, `hash`, `track_code` and `web_view_token` from the fixture before committing.
 - **Deploy and verify on the Pi over SSH**, done by Sonnet agents:
   1. install;
-  2. move the logged-in profile from `~/vk-spike/profile` to `/opt/rasp/apps/avn-updates/data/profile`;
+  2. move the logged-in profile from `~/vk-spike/profile` to `/home/longlom/rasp/apps/avn-updates/data/profile`;
   3. run the collector once and confirm 10 posts and their images;
   4. open `http://avn-updates.local/` from another LAN device;
   5. confirm the timer is scheduled.

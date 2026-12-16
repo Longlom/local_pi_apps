@@ -92,6 +92,22 @@ class DbTest(unittest.TestCase):
         self.assertIn("local_path", post["images"][0])
         self.assertEqual(post["links"][0]["url"], "https://example.com/0")
 
+    def test_list_posts_limit(self):
+        for i in range(1, 6):
+            db.upsert_post(self.conn, make_post(post_id=i, date=i * 10, text="t%d" % i), 1)
+        got = db.list_posts(self.conn, limit=2)
+        self.assertEqual([p["post_id"] for p in got], [5, 4])
+        self.assertEqual(len(got[0]["images"]), 1)
+        self.assertEqual(len(db.list_posts(self.conn)), 5)
+        self.assertEqual([p["post_id"] for p in db.list_posts(self.conn, q="t", limit=1)], [5])
+
+    def test_has_run_error_since(self):
+        rid = db.start_run(self.conn, 1000)
+        db.finish_run(self.conn, rid, 1001, True, 1, 0, 0, "gap_possible")
+        self.assertTrue(db.has_run_error_since(self.conn, "gap_possible", 900))
+        self.assertFalse(db.has_run_error_since(self.conn, "gap_possible", 1001))
+        self.assertFalse(db.has_run_error_since(self.conn, "incomplete", 0))
+
     def test_set_status_rejects_unknown(self):
         db.upsert_post(self.conn, make_post(), 1)
         with self.assertRaises(ValueError):

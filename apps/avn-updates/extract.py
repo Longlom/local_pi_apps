@@ -52,12 +52,21 @@ def largest_size(sizes: list[dict]) -> dict | None:
     return max(sizes, key=lambda s: s.get("width", 0) * s.get("height", 0))
 
 
-def _trim(url: str) -> str:
+_ENTITY_END_RE = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);$")
+
+
+def trim_url(url: str, html_escaped: bool = False) -> str:
+    """Strip trailing punctuation; keep balanced ')' and (if html_escaped) entity ';'."""
     while url and url[-1] in _TRAIL:
         if url[-1] == ")" and url.count("(") >= url.count(")"):
             break
+        if html_escaped and url[-1] == ";" and _ENTITY_END_RE.search(url):
+            break
         url = url[:-1]
     return url
+
+
+_trim = trim_url
 
 
 def extract_links(text: str) -> list[LinkRef]:

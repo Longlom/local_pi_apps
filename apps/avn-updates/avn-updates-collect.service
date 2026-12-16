@@ -5,6 +5,6 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=/opt/rasp/apps/avn-updates
-ExecStart=/opt/rasp/apps/avn-updates/run-collect.sh
+WorkingDirectory=@APP_DIR@
+ExecStart=@APP_DIR@/run-collect.sh
 TimeoutStartSec=15min

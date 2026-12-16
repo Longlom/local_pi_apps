@@ -7,6 +7,8 @@ from pathlib import Path
 
 
 def download_image(url: str, dest: Path, timeout: float = 30) -> bool:
+    if not url.lower().startswith(("http://", "https://")):
+        return False
     part = dest.with_name(dest.name + ".part")
     try:
         dest.parent.mkdir(parents=True, exist_ok=True)

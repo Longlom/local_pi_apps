@@ -30,7 +30,7 @@ chown -R "$SERVICE_USER:$SERVICE_USER" "$APP_DIR"
 
 for unit in "${UNITS[@]}"; do
   awk -v user="$SERVICE_USER" -v app="$APP_DIR" '
-    { gsub(/\/opt\/rasp\/apps\/avn-updates/, app) }
+    { gsub(/@APP_DIR@/, app) }
     /^\[Service\]$/ { print; print "User=" user; print "Group=" user; next }
     { print }
   ' "$APP_DIR/$unit" > "/etc/systemd/system/$unit"
@@ -38,6 +38,7 @@ done
 
 systemctl daemon-reload
 systemctl enable --now avn-updates-web.service avn-updates-collect.timer
+systemctl restart avn-updates-web.service
 
 echo
 echo "avn-updates web is running on port ${PORT:-8091}."
