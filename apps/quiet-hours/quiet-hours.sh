@@ -9,6 +9,7 @@ STATE_FILE="${STATE_DIR}/active"
 SERVICES=(
   camera-viewer.service
   budget.service
+  avn-updates-web.service
   caddy.service
   mdns-publish.service
 )
@@ -48,7 +49,7 @@ leave_quiet() {
   echo "Leaving quiet hours ($(date))"
   set_display 1
   systemctl start avahi-daemon.service 2>/dev/null || true
-  for svc in mdns-publish.service camera-viewer.service budget.service caddy.service; do
+  for svc in mdns-publish.service camera-viewer.service budget.service avn-updates-web.service caddy.service; do
     if systemctl cat "$svc" >/dev/null 2>&1; then
       systemctl start "$svc" || true
     fi

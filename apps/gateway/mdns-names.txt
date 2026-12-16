@@ -1,4 +1,5 @@
 camera.local
 pi.local
 budget.local
+avn-updates.local
 # lights.local

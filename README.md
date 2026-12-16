@@ -8,6 +8,7 @@ On the same Wi-Fi, names end in `.local` (mDNS). Caddy on port 80 routes each na
 | --- | --- |
 | **http://camera.local/** | Camera viewer |
 | **http://budget.local/** | Family budget |
+| **http://avn-updates.local/** | AVN updates (VK posts) |
 | **http://pi.local/** | App list (also `http://192.168.3.42/` and `http://raspberrypi.local/`) |
 | `http://192.168.3.42:1984/` | Camera, bypassing the proxy |
 
@@ -143,3 +144,37 @@ sudo ./install.sh
 ```
 
 SQLite lives in `apps/budget/data/budget.sqlite` (gitignored). Currency default is `RUB` in `config.env`.
+
+## AVN updates
+
+Page: **http://avn-updates.local/** (web service on port 8091).
+
+Collects posts from the VK group https://vk.ru/beingadik: text, images and every link. The first run saves the 10 newest posts; later runs save everything since the last saved post (capped at 20 pages). The page has search, New / Used / Skipped tabs, Copy text / Copy links, a Collect now button, and banners for a lost login or a gap in collected posts.
+
+`avn-updates-collect.timer` runs `avn-updates-collect.service` hourly (with up to 5 minutes of random delay). `avn-updates-web.service` serves the page.
+
+```bash
+cd apps/avn-updates
+sudo ./install.sh
+cd ../gateway
+sudo ./install.sh
+```
+
+Data lives in `apps/avn-updates/data/`: `avn.sqlite`, `images/`, and `profile/` (the logged-in browser profile).
+
+Re-login (when the page shows the login banner): over SSH as `longlom`, run `/opt/rasp/apps/avn-updates/login.sh`. A browser window opens on the Pi desktop; connect with VNC to `192.168.3.42:5900`, log in to VK, then close the window.
+
+Logs:
+
+```bash
+journalctl -u avn-updates-collect -n 50
+journalctl -u avn-updates-web -f
+```
+
+Redeploy after local edits:
+
+```bash
+rsync -az --exclude .venv/ --exclude data/ --exclude config.env \
+  apps/avn-updates/ longlom@192.168.3.42:/opt/rasp/apps/avn-updates/
+ssh longlom@192.168.3.42 'sudo systemctl restart avn-updates-web'
+```

@@ -20,6 +20,11 @@
 		reverse_proxy 127.0.0.1:8090
 	}
 
+	@avn host avn-updates.local
+	handle @avn {
+		reverse_proxy 127.0.0.1:8091
+	}
+
 	# Next app (example — uncomment and set the port):
 	# @lights host lights.local
 	# handle @lights {
