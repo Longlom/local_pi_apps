@@ -106,6 +106,23 @@ class ExtractTests(unittest.TestCase):
         self.assertFalse(p.is_repost)
         self.assertEqual(json.loads(p.raw_json)["id"], 1)
 
+    def test_malformed_attachments_are_skipped(self):
+        item = base_item(attachments=[
+            {"type": "photo"},
+            {"type": "video", "video": {"image": [size(320, 240, "vp")]}},
+            {"type": "link"},
+            photo_att(800, 600),
+        ])
+        p = parse_post(item)
+        self.assertEqual([(i.kind, i.vk_url) for i in p.images],
+                         [("video_preview", "vp"), ("photo", "https://img/800x600")])
+        self.assertEqual([i.position for i in p.images], [0, 1])
+        self.assertEqual([l for l in p.links if l.source == "video"], [])
+
+    def test_balanced_paren_kept_in_url(self):
+        self.assertEqual(extract_links("x https://en.wikipedia.org/wiki/X_(game).")[0].url,
+                         "https://en.wikipedia.org/wiki/X_(game)")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -52,10 +52,18 @@ def largest_size(sizes: list[dict]) -> dict | None:
     return max(sizes, key=lambda s: s.get("width", 0) * s.get("height", 0))
 
 
+def _trim(url: str) -> str:
+    while url and url[-1] in _TRAIL:
+        if url[-1] == ")" and url.count("(") >= url.count(")"):
+            break
+        url = url[:-1]
+    return url
+
+
 def extract_links(text: str) -> list[LinkRef]:
     found: list[LinkRef] = []
     for m in _URL_RE.finditer(text or ""):
-        url = m.group(0).rstrip(_TRAIL)
+        url = _trim(m.group(0))
         if url:
             found.append(LinkRef(url, "text"))
     for m in _MARKUP_RE.finditer(text or ""):
@@ -92,15 +100,16 @@ def _attachments(attachments: list[dict]) -> tuple[list[ImageRef], list[LinkRef]
     for att in attachments or []:
         t = att.get("type")
         if t == "photo":
-            add_image(att["photo"].get("sizes"), "photo")
+            add_image((att.get("photo") or {}).get("sizes"), "photo")
         elif t == "link":
-            link = att["link"]
+            link = att.get("link") or {}
             if link.get("url"):
                 links.append(LinkRef(link["url"], "attachment", link.get("title", "")))
             add_image((link.get("photo") or {}).get("sizes"), "link")
         elif t == "video":
-            v = att["video"]
-            links.append(LinkRef(f"{VK}/video{v['owner_id']}_{v['id']}", "video", v.get("title", "")))
+            v = att.get("video") or {}
+            if v.get("owner_id") is not None and v.get("id") is not None:
+                links.append(LinkRef(f"{VK}/video{v['owner_id']}_{v['id']}", "video", v.get("title", "")))
             add_image(v.get("image"), "video_preview")
     return images, links
 
@@ -112,9 +121,7 @@ def parse_post(item: dict) -> ParsedPost:
     text = src.get("text", "") or ""
 
     images, att_links = _attachments(src.get("attachments", []))
-    links = extract_links(text)
-    markup = [l for l in links if l.source == "vk_markup"]
-    links = [l for l in links if l.source == "text"] + markup + att_links
+    links = extract_links(text) + att_links
     if copy:
         links.append(LinkRef(f"{VK}/wall{copy['owner_id']}_{copy['id']}", "repost"))
     # order: text, markup, attachment, repost/video
