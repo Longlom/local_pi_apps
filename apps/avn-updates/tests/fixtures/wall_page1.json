@@ -1,0 +1,1994 @@
+{
+ "response": {
+  "items": [
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111326%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797322961,
+       "id": 457281491,
+       "owner_id": -192514672,
+       "thumb_hash": "migKDgR7ljiJh/imZ3iqmNh2rbDJBng",
+       "post_id": 111325,
+       "sizes": [
+        {
+         "height": 90,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=72x0"
+        },
+        {
+         "height": 200,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=160x0"
+        },
+        {
+         "height": 800,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=640x0"
+        },
+        {
+         "height": 1350,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=1080x0"
+        },
+        {
+         "height": 1600,
+         "type": "z",
+         "width": 1280,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=1280x0"
+        },
+        {
+         "height": 2560,
+         "type": "w",
+         "width": 2048,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=2048x0"
+        },
+        {
+         "height": 135,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=108x0"
+        },
+        {
+         "height": 300,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=240x0"
+        },
+        {
+         "height": 450,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=360x0"
+        },
+        {
+         "height": 675,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew&cs=540x0"
+        },
+        {
+         "height": 2560,
+         "type": "base",
+         "width": 2048,
+         "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 2560,
+        "type": "base",
+        "url": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/XmD16KX_kB-umxqaEE5j2QQDfU4Z5EM5n8slpXf6vtU48dXgwvzMtlk-TQttnC0y2EQaFEuVUa-rqQ0sBxjYBPkV4FLz6Q.jpg?quality=95&as=32x40,48x60,72x90,108x135,160x200,240x300,360x450,480x600,540x675,640x800,720x900,1080x1350,1280x1600,1440x1800,2048x2560&from=bu&u=MaM_YGm8CA0XntlaUHekD1wBLhpQGStchZLE3vsbHew",
+        "width": 2048
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 0.8,
+     "ratio": 0.8
+    },
+    "date": 1797325203,
+    "from_id": -192514672,
+    "id": 111326,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 28,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 28,
+     "items": [
+      {
+       "id": 0,
+       "count": 28
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111326,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "platform": "iphone",
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#yesterdayscrossroads_custom@beingadik #yesterdayscrossroads@beingadik #kim@beingadik",
+    "views": {
+     "count": 1760
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111324%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797318478,
+       "id": 457281490,
+       "owner_id": -192514672,
+       "thumb_hash": "mWkOFISPWnWHeYh3Z3ZvqbZgbQ",
+       "post_id": 111321,
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=1080x0"
+        },
+        {
+         "height": 720,
+         "type": "z",
+         "width": 1280,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=1280x0"
+        },
+        {
+         "height": 1440,
+         "type": "w",
+         "width": 2560,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=2560x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo&cs=540x0"
+        },
+        {
+         "height": 1440,
+         "type": "base",
+         "width": 2560,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 1440,
+        "type": "base",
+        "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/o34G69wD_Hqb9C3F1VwMGTPWrzezRUKoGXgOwzPKGPUIWwd-Z2dV0LdRVEJWvvUsT59P3TSQCnDR-EEphGzYRfza.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=atd8WL2CZPaP6DroP_LIIqVM-M1BEo-jZUM9WdkMRPo",
+        "width": 2560
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 1.777778,
+     "ratio": 1.777778
+    },
+    "date": 1797322020,
+    "from_id": -192514672,
+    "id": 111324,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 22,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 22,
+     "items": [
+      {
+       "id": 0,
+       "count": 22
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111324,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "platform": "iphone",
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#herotherside_custom@beingadik #herotherside@beingadik #jessica@beingadik",
+    "views": {
+     "count": 1508
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111320%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797311345,
+       "id": 457281489,
+       "owner_id": -192514672,
+       "thumb_hash": "6EkKBILIp5V/h4h6dmZm5k8Aig",
+       "post_id": 111316,
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=1080x0"
+        },
+        {
+         "height": 720,
+         "type": "z",
+         "width": 1280,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=1280x0"
+        },
+        {
+         "height": 1080,
+         "type": "w",
+         "width": 1920,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=1920x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM&cs=540x0"
+        },
+        {
+         "height": 1080,
+         "type": "base",
+         "width": 1920,
+         "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 1080,
+        "type": "base",
+        "url": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/6e91wrYf60RNfWchzlcMNlHEv1voZFbmlq1OSbN3i1rDXKBg7yApKTZwD6wFJ74CRSr1KuR4uEUdGCyM7ETAkKt_dJy2oQ.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=1YsC0LeIFfv0Sf_UXvpi6DkFmQN2ixVryzWbzQekdQM",
+        "width": 1920
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 1.777778,
+     "ratio": 1.777778
+    },
+    "date": 1797318002,
+    "from_id": -192514672,
+    "id": 111320,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 17,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 17,
+     "items": [
+      {
+       "id": 0,
+       "count": 17
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111320,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#elmwooduniversity_status@beingadik #elmwooduniversity@beingadik \n \nElmwood University — статус разработки Эпизода 6 \n \n💬 - WickedWare: \n \n\"Всем привет! Небольшой апдейт: \n \nЭто предпоследний дев лог в этом году: на следующей неделе я беру перерыв, чтобы слетать в Великобританию и встретить Рождество с семьей. На этой неделе я еще покажу превью наряда для Тейлор, в начале следующей недели будет еще один короткий отчет о разработке, а затем я вернусь в начале января. \n \nВ целом, работа идет хорошо. Наконец-то закончил анимацию, которая порядком потрепала мне нервы; оставшиеся сделать гораздо проще, да и их осталось совсем немного. Также продвигаюсь с диалогами — пишу их в те моменты, когда жду завершения рендеринга или предпросмотра. Думаю, шестой эпизод получается очень интересным. Я немного выбиваюсь из графика из-за событий в личной жизни — в частности, из-за переезда в Чехию, — но в целом доволен тем, как все движется. С нетерпением жду возможности отдохнуть, привести мысли в порядок и с новыми силами продуктивно поработать в январе. \n \nНекоторые спрашивают, когда ждать шестой эпизод — к сожалению, точного ответа дать не могу. Впереди еще очень много работы, а мои прошлые попытки назвать сроки оказывались неточными и никому не помогали. Надеюсь на ваше понимание: я не могу назвать дату, но усердно тружусь над E6, чтобы сделать его максимально крутым. \n \nБольше добавить нечего, кроме слов огромной благодарности за вашу поддержку. Желаю вам отличной недели!\"",
+    "views": {
+     "count": 1485
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "carousel_offset": 0,
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111319%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797311248,
+       "id": 457281488,
+       "owner_id": -192514672,
+       "thumb_hash": "HzkOFIThtmvPh5eJd3eEjzj3iA",
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=640x0"
+        },
+        {
+         "height": 540,
+         "type": "y",
+         "width": 960,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=960x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ&cs=540x0"
+        },
+        {
+         "height": 540,
+         "type": "base",
+         "width": 960,
+         "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 540,
+        "type": "base",
+        "url": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/aevY80dPU0EN45wgBJUJWE0Lqw-bWSTUap6AmbANKmSmfxC7-z6DmROLIC-7pi0b7LscEWDNRqx_AZejubLcjGiC.jpg?quality=95&crop=0,0,960,540&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,960x540&from=bu&u=Nmy2c-qASpctJJoUJE6W_LLVp4oaY0hQvtLu2XV-BKQ",
+        "width": 960
+       }
+      },
+      "style": "full"
+     },
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797307961,
+       "id": 457281483,
+       "owner_id": -192514672,
+       "thumb_hash": "mvcNDIKZeHdwZYh7iISmf3X4Nw",
+       "sizes": [
+        {
+         "height": 45,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=72x0"
+        },
+        {
+         "height": 100,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=160x0"
+        },
+        {
+         "height": 400,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=640x0"
+        },
+        {
+         "height": 513,
+         "type": "y",
+         "width": 820,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=820x0"
+        },
+        {
+         "height": 68,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=108x0"
+        },
+        {
+         "height": 150,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=240x0"
+        },
+        {
+         "height": 225,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=360x0"
+        },
+        {
+         "height": 338,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho&cs=540x0"
+        },
+        {
+         "height": 513,
+         "type": "base",
+         "width": 820,
+         "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 513,
+        "type": "base",
+        "url": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/o9_pDRObTFzp_wLE8TdaKOO9mv6e6Z62uuCUsSKMzFma7R2GlQklu0ZZ8N9MZxGSmwEYnTSG-XQas4eey05yBPoW-5n6ZA.jpg?quality=95&as=32x20,48x30,72x45,108x68,160x100,240x150,360x225,480x300,540x338,640x400,720x450,820x513&from=bu&u=ykInBMH3zkq8X9vtIt2qRlmQiSm3qYbFYoADHUVUjho",
+        "width": 820
+       }
+      },
+      "style": "full"
+     },
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797307961,
+       "id": 457281484,
+       "owner_id": -192514672,
+       "thumb_hash": "1vcJBICGiXeAiHibd3ZuP/zU0w",
+       "sizes": [
+        {
+         "height": 41,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=72x0"
+        },
+        {
+         "height": 91,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=160x0"
+        },
+        {
+         "height": 362,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=640x0"
+        },
+        {
+         "height": 464,
+         "type": "y",
+         "width": 820,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=820x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=108x0"
+        },
+        {
+         "height": 136,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=240x0"
+        },
+        {
+         "height": 204,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=360x0"
+        },
+        {
+         "height": 306,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8&cs=540x0"
+        },
+        {
+         "height": 464,
+         "type": "base",
+         "width": 820,
+         "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 464,
+        "type": "base",
+        "url": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/3unaqITq6SlrPBpCvbuyeY2uy1S3-6dn_vuGlnZ5O1LlL9kTGR2qhgUZ3aLqGaMcpw339ESSt1Ez91OnMMx9U2AOkdTCAw.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x91,240x136,360x204,480x272,540x306,640x362,720x407,820x464&from=bu&u=zrDxwdFpcxlEeh31po0FHK0mcv2MLtA6pgqKXPutke8",
+        "width": 820
+       }
+      },
+      "style": "full"
+     },
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797307961,
+       "id": 457281485,
+       "owner_id": -192514672,
+       "thumb_hash": "FggGE4Jfd3WGeqZ5CFaXYKU",
+       "sizes": [
+        {
+         "height": 33,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=72x0"
+        },
+        {
+         "height": 73,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=160x0"
+        },
+        {
+         "height": 292,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=640x0"
+        },
+        {
+         "height": 374,
+         "type": "y",
+         "width": 820,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=820x0"
+        },
+        {
+         "height": 49,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=108x0"
+        },
+        {
+         "height": 109,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=240x0"
+        },
+        {
+         "height": 164,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=360x0"
+        },
+        {
+         "height": 246,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE&cs=540x0"
+        },
+        {
+         "height": 374,
+         "type": "base",
+         "width": 820,
+         "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 374,
+        "type": "base",
+        "url": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/PkwbKLsIR08herWzSTTIGMkFd1kShugeetqridSmUq4XEW5XXZGLCyK1g1Obalv6H8Uj9Otv-S1TF5Jldl8h7fbo.jpg?quality=95&as=32x15,48x22,72x33,108x49,160x73,240x109,360x164,480x219,540x246,640x292,720x328,820x374&from=bu&u=CSixejyabIkYZuVu9R7WFfS8cH5ZvVIf4G4AXLAY2uE",
+        "width": 820
+       }
+      },
+      "style": "full"
+     },
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797307961,
+       "id": 457281486,
+       "owner_id": -192514672,
+       "thumb_hash": "oOcRDoLJhoh/d4Z2l5l3iHd3CHSJYKc",
+       "sizes": [
+        {
+         "height": 66,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=72x0"
+        },
+        {
+         "height": 147,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=160x0"
+        },
+        {
+         "height": 589,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=640x0"
+        },
+        {
+         "height": 755,
+         "type": "y",
+         "width": 820,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=820x0"
+        },
+        {
+         "height": 99,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=108x0"
+        },
+        {
+         "height": 221,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=240x0"
+        },
+        {
+         "height": 331,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=360x0"
+        },
+        {
+         "height": 497,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4&cs=540x0"
+        },
+        {
+         "height": 755,
+         "type": "base",
+         "width": 820,
+         "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 755,
+        "type": "base",
+        "url": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/-fGo-AohCIYiKjNQUfS6O78voOsfFa-H72rRUSJx12odMxcVpW3uEFWYLCXEEmMFpMFiemolnFqwXQZB5oQ1EySP-xEpHA.jpg?quality=95&as=32x29,48x44,72x66,108x99,160x147,240x221,360x331,480x442,540x497,640x589,720x663,820x755&from=bu&u=dVAEF415Sf7EfLJ3OWmqsp9SqrTJQqMcLjl0natj9Y4",
+        "width": 820
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "carousel",
+     "carousel_ratio": 1.777778,
+     "carousel_layout": "wide",
+     "ratio": 1.777778
+    },
+    "date": 1797314402,
+    "from_id": -192514672,
+    "id": 111319,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 26,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 26,
+     "items": [
+      {
+       "id": 0,
+       "count": 26
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111319,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#artemis_status@beingadik #artemis@beingadik \n \nArtemis — статус разработки Главы 8 \n \n💬 - digi.B: \n \n\"Счастливого понедельника! \n \nЧестное слово, недели пролетают просто незаметно. Зато ассет спортзала, над которым я работал, получается отлично. \n \nОчень доволен логотипом и вывеской. Подумываю вдохновиться GTA 6 и добавить возможность ходить в спортзал на свидания — скажем, вместе с Наоми. А к концу третьей книги сделаю главного героя настоящим качком! Шучу, конечно — это же пришлось бы делать в два раза больше рендеров, ха-ха. Впрочем, работать в Blender — одно удовольствие. Главная сложность — текстуры: некоторые импортируются нормально, а другие приходится дорабатывать. Например, модель Зельды перенеслась неплохо, хотя и потребовала правок — скажем, брови и ресницы у неё поначалу улетали с лица. \n \nВсё это легко поправить. Кстати, мой стандартный шаблон для кожи из DAZ с Зельдой не сработал — пришлось повозиться с настройками узлов (нодами) в DAZ, чтобы добиться нужного вида. Нужно ещё немного доработать: сделать текстуру кожи более детализированной и добавить ей чуть больше блеска. Заметил такую ​​особенность Blender: настройки кожи приходится постоянно корректировать в зависимости от окружения. В седьмой главе из-за тёплого освещения в комнате было непросто подобрать правильный оттенок кожи, да и волосы стали выглядеть скорее как обычный блонд, а не как привычный платиновый. Но в целом всё налаживается; я очень доволен тем, что большую часть времени при работе над этим обновлением провёл в Blender — несмотря на мелкие трудности, возникавшие то тут, то там. \n \nНа этой неделе всё. А те, кто собирается смотреть Doomsday — знайте, что я буду сидеть где-то совсем рядом с вами! \n \nНе мёрзните! \n \n♥ digi\"",
+    "views": {
+     "count": 1553
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111314%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1792788331,
+       "id": 457280162,
+       "owner_id": -192514672,
+       "thumb_hash": "nwcGDIT4jUZGVaeQVYEIc5MwRw",
+       "post_id": 109692,
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=1080x0"
+        },
+        {
+         "height": 720,
+         "type": "z",
+         "width": 1280,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=1280x0"
+        },
+        {
+         "height": 1440,
+         "type": "w",
+         "width": 2560,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=2560x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w&cs=540x0"
+        },
+        {
+         "height": 1440,
+         "type": "base",
+         "width": 2560,
+         "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 1440,
+        "type": "base",
+        "url": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/0JJKxvG1fLdABE3EY3MIyxOdiJdytETHIP44zTO4mJV0YKYVgzeTg96yTzvQZ7PQXyQQlGqcL4h5iuUqS8Vd8o_uYwULPg.jpg?quality=95&crop=0,0,2560,1440&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=Eg5vhLgauxT4tRM_VlYQKuJFTJtl8QGWWQVsnTtmD1w",
+        "width": 2560
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 1.777778,
+     "ratio": 1.777778
+    },
+    "date": 1797310800,
+    "from_id": -192514672,
+    "id": 111314,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 30,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 30,
+     "items": [
+      {
+       "id": 0,
+       "count": 30
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111314,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#art@beingadik",
+    "views": {
+     "count": 1615
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111292%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797267682,
+       "id": 457281471,
+       "owner_id": -192514672,
+       "thumb_hash": "ygcGDIIpxjuPZpqCeYcVe6/AmQ",
+       "post_id": 111292,
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=1080x0"
+        },
+        {
+         "height": 720,
+         "type": "z",
+         "width": 1280,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=1280x0"
+        },
+        {
+         "height": 1080,
+         "type": "w",
+         "width": 1920,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=1920x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA&cs=540x0"
+        },
+        {
+         "height": 1080,
+         "type": "base",
+         "width": 1920,
+         "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 1080,
+        "type": "base",
+        "url": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/uF6c13UNFIWDK2EqZayLvSZrHw2Bi5SPqAT4kz45hYDbYUIP0dXbIVfUN3jUG-L2vm7yAAUecrMf4-z0RNF89OXQ7gHTDw.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=ECUnJdLRORJSh57sCBHktOALL4szS5kxGo4TDS0aSoA",
+        "width": 1920
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 1.777778,
+     "ratio": 1.777778
+    },
+    "date": 1797267682,
+    "from_id": -192514672,
+    "id": 111292,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 30,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 30,
+     "items": [
+      {
+       "id": 0,
+       "count": 30
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111292,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#theneverwheretales_custom@beingadik #theneverwheretales@beingadik #kaija@beingadik",
+    "views": {
+     "count": 2611
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111290%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797263763,
+       "id": 457281470,
+       "owner_id": -192514672,
+       "thumb_hash": "TQgKFIJ3dLd8l3hQmnOwaQialg",
+       "post_id": 111290,
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=1080x0"
+        },
+        {
+         "height": 666,
+         "type": "z",
+         "width": 1184,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=1184x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc&cs=540x0"
+        },
+        {
+         "height": 666,
+         "type": "base",
+         "width": 1184,
+         "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 666,
+        "type": "base",
+        "url": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/hFrbMepS5ZXIzmB6wDQuXzcbD--cMHfcAzq1zk22xwPD130GOrT58C1UUO4D2opxnI9xfwQS1mxN2CY5Jqmgb15A.jpg?quality=95&crop=0,0,1184,666&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1184x666&from=bu&u=WXNBeS-2NLP-HCcTNtcNe2R2OCDQjj3vqIg_dMUuMPc",
+        "width": 1184
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 1.777778,
+     "ratio": 1.777778
+    },
+    "date": 1797263763,
+    "from_id": -192514672,
+    "id": 111290,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 23,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 23,
+     "items": [
+      {
+       "id": 0,
+       "count": 23
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111290,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#leavingdna_status@beingadik #leavingdna@beingadik \n \nLeaving DNA — статус разработки Эпизода 6-8 \n \n💬 - Monk: \n \n\"Работа продолжается. \n \nСобственно, добавить особо нечего. За последние несколько лет я уже рассказал всё, что можно, о самом процессе, так что на эту тему мне больше сказать нечего. А о том, над чем работаю сейчас, распространяться не могу — иначе всё проспойлерю. \n \nТак что, если вы разочарованы тем, что мне нечего поведать интересного, поступите так: вернитесь к самым первым моим дневникам разработки и читайте их — по одному в неделю, начиная с самого начала. Вы наверняка уже забыли всё, о чём я тогда писал, так что будет казаться, будто я говорю это впервые — прямо сейчас. \n \nБлестяще, Monk, просто отлично. С такими «гениальными» идеями тебе впору миром управлять.\"",
+    "views": {
+     "count": 2027
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "carousel_offset": 0,
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111285%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797260966,
+       "id": 457281468,
+       "owner_id": -192514672,
+       "thumb_hash": "CBgCDIL3PHzWt62FhF7IdYBMBw",
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=1080x0"
+        },
+        {
+         "height": 720,
+         "type": "z",
+         "width": 1280,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=1280x0"
+        },
+        {
+         "height": 1080,
+         "type": "w",
+         "width": 1920,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=1920x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8&cs=540x0"
+        },
+        {
+         "height": 1080,
+         "type": "base",
+         "width": 1920,
+         "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 1080,
+        "type": "base",
+        "url": "https://sun9-46.vkuserphoto.ru/s/v1/ig2/pcl97xtsucVS8HL5FfwJB0MTl-DoSUbLZIbnKPCcpkibWRTlnZgwv8Ar7ExxgACC0zXh3VVYVUOAsMme5N14loid.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=Rkl7rIVvRrotkwD4YCfo2xg5rOh2zYHFciqYkohP0R8",
+        "width": 1920
+       }
+      },
+      "style": "full"
+     },
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797260966,
+       "id": 457281469,
+       "owner_id": -192514672,
+       "thumb_hash": "CwgGBAIZyGcJl4p3JygJgoEEqA",
+       "sizes": [
+        {
+         "height": 121,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=72x0"
+        },
+        {
+         "height": 270,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=160x0"
+        },
+        {
+         "height": 1080,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=640x0"
+        },
+        {
+         "height": 1080,
+         "type": "y",
+         "width": 640,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=640x0"
+        },
+        {
+         "height": 182,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=108x0"
+        },
+        {
+         "height": 405,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=240x0"
+        },
+        {
+         "height": 607,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=360x0"
+        },
+        {
+         "height": 911,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ&cs=540x0"
+        },
+        {
+         "height": 1080,
+         "type": "base",
+         "width": 640,
+         "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 1080,
+        "type": "base",
+        "url": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/3TUKcSFpug6eZOwWQzZ7umGsoWOzL26mlyfO-suA8uJsLy5qq2geBe4L-3gniCJs58wI55wB5CAEU-aH_tYEhLag.jpg?quality=95&as=32x54,48x81,72x121,108x182,160x270,240x405,360x607,480x810,540x911,640x1080&from=bu&u=Hp4MMjhNn9Z7Mj1mxU_5EDxWmXCHQf7dpN7iSxUp_IQ",
+        "width": 640
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "carousel",
+     "carousel_ratio": 1.777778,
+     "carousel_layout": "wide",
+     "ratio": 1.777778
+    },
+    "date": 1797260967,
+    "from_id": -192514672,
+    "id": 111285,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 28,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 28,
+     "items": [
+      {
+       "id": 0,
+       "count": 28
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111285,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#nomoremoney_status@beingadik #nomoremoney@beingadik \n \nNo More Money — статус разработки S4 Ep.5 \n \n💬 - RoyalCandy: \n \n\"Всем привет! \nКак у вас дела? Надеюсь, прошлая неделя выдалась для вас отличной. \n \nПоследние несколько дней прошли в режиме «тушения пожаров»: приходилось исправлять баги, дорабатывать анимации, заниматься статичными рендерами и многим другим. Работы еще немного осталось, плюс нужно дорендерить несколько анимаций. Понимаю, что ожидание утомляет — поверьте, меня оно утомляет не меньше, — но с последними анимациями возникли серьезные сложности при рендеринге. \n \nДля тех, кто понимает, как устроен процесс: действие происходит в окружении с множеством отражающих поверхностей. Свет постоянно переотражается, из-за чего картинку крайне сложно стабилизировать. Даже на компьютере с двумя видеокартами 5090 один кадр просчитывается 5–8 минут. А поскольку в каждой анимации более 200 кадров, на один ролик уходит от 16 до 26 часов. Бывает, что после завершения всего процесса я замечаю проблему — например, персонаж слегка «парит» в воздухе, — и тогда приходится перерендерить половину анимации заново. \n \nЕсть еще ряд исправлений, которые можно внести только после того, как все анимации будут готовы, — для этого пришлось бы останавливать процесс рендеринга, чего мне делать не хочется. Тем временем я занимаюсь тестированием игры и устранением мелких ошибок. Как только анимации будут закончены, мне понадобится еще день-два, чтобы привести всё в финальный вид. Очень надеюсь, что удастся завершить этот эпизод на текущей неделе. \n \nК слову, это мой последний еженедельный отчет перед релизом. Пожалуйста, не забудьте добавить новый сезон в список желаемого в Steam: \n[#alias|store.steampowered.com/app/481503...|https://store.steampowered.com/app/4815030/No_More_Money_Season_4/] \n \nВозможно, вы заметили, что на изображении в этот раз нет индикатора прогресса. Дело в том, что мой ПК «вылетает» при попытке открыть Photoshop: видеокарты и так работают на пределе из-за рендеринга, и давать на них дополнительную нагрузку нельзя. Тем не менее, вот сам индикатор (отдельно от изображения): \n \nВсего наилучшего, \nJason\"",
+    "views": {
+     "count": 2037
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 3
+    },
+    "marked_as_ads": 0,
+    "activity": {
+     "comments": [
+      {
+       "id": 111291,
+       "from_id": 24816891,
+       "date": 1797265220,
+       "text": "Засовывать двух трансов сразу, вот вообще было необязательно)",
+       "post_id": 111284,
+       "owner_id": -192514672,
+       "parents_stack": [],
+       "likes": {
+        "can_like": 1,
+        "count": 0,
+        "user_likes": 0,
+        "can_like_by_group": 0,
+        "group_liked": false
+       },
+       "thread": {
+        "count": 2,
+        "next_from": "next/0//0"
+       }
+      }
+     ],
+     "post_author_id": -192514672,
+     "type": "comments",
+     "discriminator": "reply"
+    },
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111284%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797259845,
+       "id": 457281467,
+       "owner_id": -192514672,
+       "thumb_hash": "USgGDIJQhalhuneYRoUJkcAFZg",
+       "post_id": 111284,
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=1080x0"
+        },
+        {
+         "height": 607,
+         "type": "z",
+         "width": 1080,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=1080x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=360x0"
+        },
+        {
+         "height": 303,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4&cs=540x0"
+        },
+        {
+         "height": 607,
+         "type": "base",
+         "width": 1080,
+         "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 607,
+        "type": "base",
+        "url": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/HsBYnhMOSHPO-LvjsiEoX0wpAd6c_nBLsssRUbxKSY46fbsQzEsaKGX95Eil8hcYZd5anv-MK1AW0kh0ujhz2nFScTy1XA.jpg?quality=95&crop=0,0,1080,607&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x303,640x360,720x405,1080x607&from=bu&u=6tTK5w2gEhzEHkUy0cvar7OyXiqhY4pWLoDjbx-ckB4",
+        "width": 1080
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 1.777778,
+     "ratio": 1.777778
+    },
+    "date": 1797259846,
+    "from_id": -192514672,
+    "id": 111284,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 30,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 30,
+     "items": [
+      {
+       "id": 0,
+       "count": 30
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111284,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#heavensdoor_status@beingadik #heavensdoor@beingadik \n \nHeaven`s Door — статус разработки Главы 6 \n \n💬 - AlterWorlds: \n \n\"Всем привет! Коротко о прогрессе работы над 6-й главой: \n• Рендеры: 770 \n• Анимации: 54 \n• Сценарий: 15 780 слов \n \nМы примерно на середине пути к завершению 6-й главы! Нас вполне устраивают такие темпы, особенно учитывая праздничный период. Надеемся, что сможем сохранить этот ритм и выпустить новую главу уже через пару месяцев. Будем держать вас в курсе дальнейшего прогресса! \n \nКроме того, благодаря нашему главному тестировщику 608, в Android-версии BW появилось важное обновление: полная языковая поддержка — теперь доступны все переводы, представленные в версии игры для Steam! В их число входят: \n• Французский \n• Китайский (упрощенный) \n• Португальский (бразильский вариант) \n• Итальянский \n• Нидерландский \n• Немецкий \n• Русский \n• Испанский \n• Турецкий \n \nНовую версию для Android можно найти вместе с остальными нашими материалами по этой ссылке: [#alias|www.patreon.com/alterworld...|https://www.patreon.com/alterworlds/posts/links-for-all-159597932] \n \nНа этом всё! Спасибо, что вы с нами — скоро снова выйдем на связь! \n \nS & S\"",
+    "views": {
+     "count": 1903
+    }
+   },
+   {
+    "inner_type": "wall_wallpost",
+    "ads_easy_promote": {
+     "type": 2,
+     "text": "Что-то пошло не так.",
+     "label_text": "",
+     "button_text": "",
+     "is_ad_not_easy": false
+    },
+    "donut": {
+     "is_donut": false
+    },
+    "comments": {
+     "can_post": 1,
+     "can_view": 1,
+     "count": 0
+    },
+    "marked_as_ads": 0,
+    "compact_attachments_before_cut": 0,
+    "type": "post",
+    "push_subscription": {
+     "is_subscribed": true
+    },
+    "donut_miniapp_url": "https://vk.com/app51528700#/?owner_id=-192514672&type=donut_badges&params=%257B%2522item_id%2522%253A%2522111279%2522%257D&comment=1",
+    "attachments": [
+     {
+      "type": "photo",
+      "photo": {
+       "album_id": -7,
+       "date": 1797227450,
+       "id": 457281466,
+       "owner_id": -192514672,
+       "thumb_hash": "2CgOHISCwHZqeIiViGlwZgVoWQ",
+       "post_id": 111279,
+       "sizes": [
+        {
+         "height": 40,
+         "type": "s",
+         "width": 72,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=72x0"
+        },
+        {
+         "height": 90,
+         "type": "m",
+         "width": 160,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=160x0"
+        },
+        {
+         "height": 360,
+         "type": "x",
+         "width": 640,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=640x0"
+        },
+        {
+         "height": 607,
+         "type": "y",
+         "width": 1080,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=1080x0"
+        },
+        {
+         "height": 720,
+         "type": "z",
+         "width": 1280,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=1280x0"
+        },
+        {
+         "height": 1080,
+         "type": "w",
+         "width": 1920,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=1920x0"
+        },
+        {
+         "height": 61,
+         "type": "o",
+         "width": 108,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=108x0"
+        },
+        {
+         "height": 135,
+         "type": "p",
+         "width": 240,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=240x0"
+        },
+        {
+         "height": 202,
+         "type": "q",
+         "width": 360,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=360x0"
+        },
+        {
+         "height": 304,
+         "type": "r",
+         "width": 540,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU&cs=540x0"
+        },
+        {
+         "height": 1080,
+         "type": "base",
+         "width": 1920,
+         "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU"
+        }
+       ],
+       "text": "",
+       "user_id": 100,
+       "has_tags": false,
+       "orig_photo": {
+        "height": 1080,
+        "type": "base",
+        "url": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/dWW8iy_MsU24eWbtXPrP8cwxUCrcQyq_jGNpCEBtFeu0O2zgh4m3wVHnPkd2DCC7Y17E-QIyo7XmIDBpvVLLVKqaOa4_rQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=yyp7bIiP0IpxwwFH9vmvTKaGQUEYn3nFtOErp1c8xnU",
+        "width": 1920
+       }
+      },
+      "style": "full"
+     }
+    ],
+    "attachments_meta": {
+     "primary_mode": "single",
+     "carousel_ratio": 1.777778,
+     "ratio": 1.777778
+    },
+    "date": 1797235202,
+    "from_id": -192514672,
+    "id": 111279,
+    "is_favorite": false,
+    "likes": {
+     "can_like": 1,
+     "count": 40,
+     "user_likes": 0,
+     "can_publish": 0,
+     "repost_disabled": false
+    },
+    "reaction_set_id": "reactions",
+    "reactions": {
+     "count": 40,
+     "items": [
+      {
+       "id": 0,
+       "count": 40
+      }
+     ]
+    },
+    "badges": {
+     "type": 11,
+     "id": 111279,
+     "owner_id": -192514672
+    },
+    "owner_id": -192514672,
+    "post_source": {
+     "type": "api"
+    },
+    "post_type": "post",
+    "reposts": {
+     "count": 0,
+     "user_reposted": 0
+    },
+    "text": "#lawschool_status@beingadik #lawschool@beingadik \n \nLaw School — статус разработки Эпизода 6 \n \n💬 - MisterMaya: \n \n\"Всем привет!\n\nПрошлая неделя прошла довольно хорошо.\n\nЯ закончил большую сцену, о которой говорил, и сейчас работаю над событиями для свиданий на этот вечер. Их три, плюс сольная сцена для MC, если вы не выбрали ни один из этих трёх путей. В итоге я добавил ту небольшую сцену свидания, которую обещал не делать, потому что думаю, что смогу сделать из неё что-то милое и симпатичное.\n\nЯ достаточно уверен, что смогу закончить ДЕНЬ 2 до конца месяца, что является хорошим достижением, так как это примерно половина пути к завершению обновления. Я также надеюсь, что эта зима окажется спокойнее, чем вторая половина года для меня, чтобы я мог сосредоточиться на работе и увеличить количество рендеров в день выше моего текущего среднего показателя.\n\nЧто касается оборудования, я заменил одну из своих 5090 в рендер-системе на 4090, потому что устал от сбоев плагинов в Daz 6. Я и так давно об этом думал: очереди рендеринга заканчивались быстрее, чем я успевал их заполнять, и одна из машин иногда простаивала. Теперь я делаю около 40-45 рендеров в день, поэтому, когда у меня появляется неделя анимации, очереди остаются загруженными некоторое время, и у меня есть время пополнить запасы. Это гораздо лучше соответствует моему темпу работы, и у меня остаётся запасная 5090 на случай, если используемая выйдет из строя. Но 4090 у меня закончились, так что, пожалуйста, Дженсен, больше не облажайся. Цены и так уже заоблачные.\n\nИтак, давайте поговорим о цифрах:\n• Статические рендеры: 2201\n• Анимации: 94\n• Сюжетное содержание: 31 сцена написана (30923 слова)\n\nЭто на 136 рендеров больше, на 1 анимацию больше и примерно на 4400 слов больше, чем на прошлой неделе. Я точно знаю, что на этой неделе сделал 176 рендеров, так что, должно быть, где-то пересчитал на 40, и понятия не имею, где именно. Но всё отлично. Теперь мы вернулись к правильному числу.\n\nАх, и прежде чем я забуду! Кто-то создал сабреддит для Law School, потому что я прекрасно знаю, что сам бы этого не сделал, так что, если хотите посмотреть, вот он: [#alias|www.reddit.com/r/LawSchoo...|https://www.reddit.com/r/LawSchoolAVN/]\n\nКроме этого, особо нечего сообщать. Я возвращаюсь к работе, а пока желаю всем отличной недели.\n\nMisterMaya\"",
+    "views": {
+     "count": 2268
+    }
+   }
+  ],
+  "next_from": "20"
+ }
+}

@@ -13,3 +13,7 @@ apps/budget/.venv/
 graphify-out/
 
 **/__pycache__/
+
+apps/avn-updates/config.env
+apps/avn-updates/data/
+apps/avn-updates/.venv/
