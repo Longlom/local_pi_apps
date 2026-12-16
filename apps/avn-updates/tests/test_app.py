@@ -143,10 +143,10 @@ class AppTest(unittest.TestCase):
         out = str(linkify("https://a.b/?x=1&y=2&"))
         self.assertIn('href="https://a.b/?x=1&amp;y=2&amp;"', out)
 
-    def test_index_passes_limit(self):
+    def test_index_caps_after_filtering(self):
         with mock.patch("app.db.list_posts", wraps=db.list_posts) as lp:
             self.client.get("/")
-        self.assertEqual(lp.call_args.kwargs.get("limit"), 201)
+        self.assertIsNone(lp.call_args.kwargs.get("limit"))
 
     def test_dir_size_cached(self):
         now = [1_800_000_000]
@@ -176,39 +176,72 @@ class AppTest(unittest.TestCase):
         self.assertIn("Эпизода", html)
 
 
-    def _headings(self, html):
+    def _cards(self, html):
         import re
-        return re.findall(r'<section id="game-([^"]+)"', html)
+        return re.findall(r'id="post-(\d+)"', html)
 
-    def test_group_view_headings(self):
-        html = self.client.get("/?status=all&group=1").text
-        slugs = self._headings(html)
-        self.assertIn("herotherside", slugs)
-        self.assertEqual(slugs[-1], "other")
-        games = slugs[:-1]
+    def _pid(self, like):
+        return self.conn.execute("SELECT post_id FROM posts WHERE text LIKE ?",
+                                 (like,)).fetchone()["post_id"]
+
+    def test_dropdown_lists_games(self):
+        import re
+        html = self.client.get("/?status=all&game=herotherside").text
+        self.assertIn('<select name="game"', html)
+        self.assertIn("All games", html)
+        opts = re.findall(r'<option value="([^"]*)"([^>]*)>', html.split('name="game"')[1].split("</select>")[0])
+        vals = [v for v, _ in opts]
+        self.assertEqual(vals[0], "")
+        self.assertEqual(vals[-1], "other")
+        games = vals[1:-1]
+        self.assertIn("herotherside", games)
         self.assertEqual(games, sorted(games))
-        self.assertGreater(html.index('id="game-other"'), html.index('id="game-%s"' % games[-1]))
+        self.assertIn("Other", html)
+        selected = [v for v, attrs in opts if "selected" in attrs]
+        self.assertEqual(selected, ["herotherside"])
 
-    def test_group_respects_status_filter(self):
-        row = self.conn.execute("SELECT post_id FROM posts WHERE text LIKE '%#artemis_status@%'").fetchone()
-        self.conn.execute("UPDATE posts SET status='used' WHERE post_id=?", (row["post_id"],))
-        self.assertNotIn("game-artemis", self.client.get("/?group=1").text)
-        self.assertIn("game-artemis", self.client.get("/?group=1&status=used").text)
+    def test_game_options_exclude_character_tags(self):
+        self.conn.execute("UPDATE posts SET text='#sasha@beingadik' WHERE post_id=?",
+                          (self.posts[0].post_id,))
+        html = self.client.get("/?status=all&game=other").text
+        self.assertNotIn('<option value="sasha"', html)
+        self.assertIn('id="post-%d"' % self.posts[0].post_id, html)
 
-    def test_group_off_unchanged(self):
-        self.assertNotIn('id="game-', self.client.get("/?status=all").text)
+    def test_game_filter_respects_status(self):
+        pid = self._pid("%#artemis_status@%")
+        self.conn.execute("UPDATE posts SET status='used' WHERE post_id=?", (pid,))
+        self.assertNotIn('id="post-%d"' % pid, self.client.get("/?game=artemis").text)
+        self.assertIn('id="post-%d"' % pid, self.client.get("/?game=artemis&status=used").text)
+        self.assertEqual(self._cards(self.client.get("/?game=artemis&status=used").text), [str(pid)])
 
-    def test_group_kept_in_status_forms(self):
-        html = self.client.get("/?group=1").text
-        self.assertIn('name="group" value="1"', html)
+    def test_game_filter_before_cap(self):
+        old = self.posts[0].post_id
+        self.conn.execute("UPDATE posts SET text='#x_status@beingadik', date=1 WHERE post_id=?", (old,))
+        for i in range(201):
+            self.conn.execute(
+                "INSERT INTO posts (post_id, owner_id, date, text, vk_url, likes, views, reposts,"
+                " comments, is_repost, is_pinned, status, first_seen, last_seen)"
+                " VALUES (?,?,?,?,?,0,0,0,0,0,0,'new',0,0)",
+                (10_000 + i, 1, 2_000_000_000 + i, "#y_status@beingadik", "https://vk.com/x"))
+        html = self.client.get("/?status=all&game=x").text
+        self.assertEqual(self._cards(html), [str(old)])
+
+    def test_status_form_keeps_game(self):
+        html = self.client.get("/?game=herotherside").text
+        self.assertIn('name="game" value="herotherside"', html)
         r = self.client.post("/posts/%d/status" % self.posts[0].post_id,
-                             data={"status": "used", "q": "", "view": "new", "group": "1"},
+                             data={"status": "used", "q": "", "view": "new", "game": "herotherside"},
                              follow_redirects=False)
-        self.assertEqual(r.headers["location"], "/?group=1")
+        self.assertEqual(r.headers["location"], "/?game=herotherside")
         r = self.client.post("/posts/%d/status" % self.posts[1].post_id,
                              data={"status": "used", "q": "", "view": "new"},
                              follow_redirects=False)
         self.assertEqual(r.headers["location"], "/")
+
+    def test_unknown_game_shows_all(self):
+        r = self.client.get("/?status=all&game=nope")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(len(self._cards(r.text)), len(self.posts))
 
 
 if __name__ == "__main__":

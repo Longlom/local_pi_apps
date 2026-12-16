@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from extract import parse_post
-from games import OTHER, game_of, group_posts, known_games
+from games import OTHER, game_counts, game_of, known_games
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -47,14 +47,11 @@ class GamesTest(unittest.TestCase):
         self.assertEqual(known_games(["#Foo_art@beingadik"]), {"foo"})
         self.assertEqual(game_of("#FOO@beingadik", {"foo"}), "foo")
 
-    def test_group_order(self):
-        posts = [{"id": 1, "text": "#b_status@beingadik"},
-                 {"id": 2, "text": "#a_status@beingadik"},
-                 {"id": 3, "text": "nothing"},
-                 {"id": 4, "text": "#a_art@beingadik"}]
-        groups = group_posts(posts, known_games(p["text"] for p in posts))
-        self.assertEqual([k for k, _ in groups], ["a", "b", OTHER])
-        self.assertEqual([p["id"] for p in groups[0][1]], [2, 4])
+    def test_game_counts_order_and_zero(self):
+        posts = [{"text": "#a_status@beingadik"}, {"text": "#a_art@beingadik"},
+                 {"text": None}]
+        self.assertEqual(game_counts(posts, {"b", "a"}),
+                         [("a", 2), ("b", 0), ("other", 1)])
 
     def test_fixture_posts_grouped(self):
         posts = fixture_posts()

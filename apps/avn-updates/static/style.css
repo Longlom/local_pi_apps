@@ -26,7 +26,3 @@ main { max-width: 720px; margin: 0 auto; padding: 12px; }
 .actions { display: flex; gap: 8px; }
 footer { text-align: center; opacity: .6; font-size: 13px; padding: 16px; }
 .filters { flex-wrap: wrap; align-items: center; }
-.grp { display: flex; align-items: center; gap: 4px; font-size: 14px; white-space: nowrap; }
-.grp input { padding: 0; }
-.jump { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; font-size: 14px; }
-main h2 { font-size: 18px; margin: 18px 0 10px; }

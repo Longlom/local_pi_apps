@@ -1,10 +1,10 @@
-"""Group posts by the game hashtag (#<game>@beingadik)."""
+"""Filter posts by the game hashtag (#<game>@beingadik)."""
 from __future__ import annotations
 
 import re
 from typing import Iterable, Optional
 
-OTHER = "Other"
+OTHER = "other"
 
 SUFFIXED_RE = re.compile(r"#([0-9A-Za-z]+)_(?i:status|art|custom)@(?i:beingadik)")
 BARE_RE = re.compile(r"#([0-9A-Za-z]+)@(?i:beingadik)")
@@ -31,12 +31,14 @@ def game_of(text: Optional[str], known: set) -> Optional[str]:
     return None
 
 
-def group_posts(posts: list, known: set) -> list:
-    """[(slug|OTHER, posts)], A-Z, OTHER last, input order kept within a group."""
-    buckets: dict = {}
+def game_counts(posts: list, known: set) -> list:
+    """[(slug, n)] for every known game A-Z (0 allowed), then ("other", n)."""
+    counts = {k: 0 for k in known}
+    other = 0
     for p in posts:
-        buckets.setdefault(game_of(p.get("text"), known) or OTHER, []).append(p)
-    keys = sorted(k for k in buckets if k != OTHER)
-    if OTHER in buckets:
-        keys.append(OTHER)
-    return [(k, buckets[k]) for k in keys]
+        g = game_of(p.get("text"), known)
+        if g is None:
+            other += 1
+        else:
+            counts[g] = counts.get(g, 0) + 1
+    return [(k, counts[k]) for k in sorted(counts)] + [("other", other)]

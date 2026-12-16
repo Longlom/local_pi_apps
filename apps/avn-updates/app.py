@@ -107,32 +107,40 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
     app.mount("/images", StaticFiles(directory=str(images_dir)), name="images")
     app.mount("/static", StaticFiles(directory=str(APP_DIR / "static")), name="static")
 
-    def back(q: str, view: str, group: str = "") -> RedirectResponse:
+    def back(q: str, view: str, game: str = "") -> RedirectResponse:
         params = {}
         if q:
             params["q"] = q
         if view != "new":
             params["status"] = view
-        if group == "1":
-            params["group"] = "1"
+        if game:
+            params["game"] = game
         url = "/" + ("?" + urlencode(params) if params else "")
         return RedirectResponse(url, status_code=303)
 
     @app.get("/")
     def index(request: Request, q: str = "", status: str = "new",
-              group: str = ""):
+              game: str = ""):
         if status not in VIEWS:
             status = "new"
         t = now()
         conn = db.connect(db_path)
         try:
-            posts = db.list_posts(conn, q=q.strip(), status=status, limit=MAX_POSTS + 1)
-            known = games.known_games(db.all_texts(conn)) if group == "1" else set()
+            posts = db.list_posts(conn, q=q.strip(), status=status, limit=None)
+            known = games.known_games(db.all_texts(conn))
             last = db.last_run(conn)
             last_ok = db.last_ok_run(conn)
             gap_possible = db.has_run_error_since(conn, "gap_possible", int(t - GAP_WINDOW_S))
         finally:
             conn.close()
+        options = games.game_counts(posts, known)
+        valid = {slug for slug, _ in options}
+        if game not in valid:
+            game = ""
+        if game == games.OTHER:
+            posts = [p for p in posts if games.game_of(p["text"], known) is None]
+        elif game:
+            posts = [p for p in posts if games.game_of(p["text"], known) == game]
         truncated = len(posts) > MAX_POSTS
         posts = posts[:MAX_POSTS]
         holder = lock_holder(lock_path)
@@ -146,11 +154,10 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
             if failed or stale:
                 problem = {"error": error if failed and error else "no recent successful run",
                            "last_ok": fmt_when(ok_ts, t) if ok_ts is not None else "never"}
-        grouped = group == "1"
         ctx = {
             "posts": posts,
-            "group": grouped,
-            "groups": games.group_posts(posts, known) if grouped else [],
+            "game": game,
+            "game_options": options,
             "truncated": truncated,
             "shown": len(posts),
             "q": q,
@@ -167,13 +174,13 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
 
     @app.post("/posts/{post_id}/status")
     def post_status(post_id: int, status: str = Form(...), q: str = Form(""),
-                    view: str = Form("new"), group: str = Form("")):
+                    view: str = Form("new"), game: str = Form("")):
         conn = db.connect(db_path)
         try:
             db.set_status(conn, post_id, status)
         finally:
             conn.close()
-        return back(q, view if view in VIEWS else "new", group)
+        return back(q, view if view in VIEWS else "new", game)
 
     @app.post("/collect")
     def collect():

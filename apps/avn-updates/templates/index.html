@@ -9,7 +9,7 @@
     <form method="post" action="/posts/{{ p.post_id }}/status" class="status-form">
       <input type="hidden" name="q" value="{{ q }}">
       <input type="hidden" name="view" value="{{ status }}">
-      {% if group %}<input type="hidden" name="group" value="1">{% endif %}
+      {% if game %}<input type="hidden" name="game" value="{{ game }}">{% endif %}
       {% for s in ("new", "used", "skipped") %}
       <button type="submit" name="status" value="{{ s }}" class="{% if p.status == s %}active{% endif %}">{{ s }}</button>
       {% endfor %}
@@ -52,7 +52,10 @@
     <select name="status" onchange="this.form.submit()">
       {% for v in views %}<option value="{{ v }}"{% if v == status %} selected{% endif %}>{{ v }}</option>{% endfor %}
     </select>
-    <label class="grp"><input type="checkbox" name="group" value="1"{% if group %} checked{% endif %} onchange="this.form.submit()"> Group by game</label>
+    <select name="game" onchange="this.form.submit()">
+      <option value=""{% if not game %} selected{% endif %}>All games</option>
+      {% for slug, n in game_options %}<option value="{{ slug }}"{% if slug == game %} selected{% endif %}>{{ 'Other' if slug == 'other' else slug }} ({{ n }})</option>{% endfor %}
+    </select>
     <button type="submit">Search</button>
   </form>
   <div class="meta">
@@ -72,17 +75,7 @@
 <main>
   {% if truncated %}<p class="note">Showing newest {{ shown }} posts; more match.</p>{% endif %}
   {% if not posts %}<p class="note">No posts.</p>{% endif %}
-  {% if group %}
-  <nav class="jump">{% for slug, items in groups %}<a href="#game-{{ 'other' if slug == 'Other' else slug }}">{{ slug }} ({{ items | length }})</a>{% endfor %}</nav>
-  {% for slug, items in groups %}
-  <section id="game-{{ 'other' if slug == 'Other' else slug }}">
-    <h2>{{ slug }} — {{ items | length }} post{{ '' if items | length == 1 else 's' }}</h2>
-    {% for p in items %}{{ card(p) }}{% endfor %}
-  </section>
-  {% endfor %}
-  {% else %}
   {% for p in posts %}{{ card(p) }}{% endfor %}
-  {% endif %}
 </main>
 <footer>Images: {{ images_size }}</footer>
 <script src="/static/app.js"></script>
