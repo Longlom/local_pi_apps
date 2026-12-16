@@ -94,6 +94,8 @@ Renders `expense.html` (12 categories).
   spends. The batch is one transaction. The error names the row (`Expense 2: …`).
 - **Writes:** one `expenses` row per filled row
 - **Response:** redirect `/` (ok) · redirect `/expense` (error)
+- **Rejected batch:** nothing is written; the response is `200` with the form
+  re-rendered, keeping every submitted row and the error (no redirect).
 
 ### `GET /expense/import`
 Renders the local bank-screenshot upload form.

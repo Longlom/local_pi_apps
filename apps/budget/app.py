@@ -821,7 +821,19 @@ def expense_save(
         return RedirectResponse("/", status_code=303)
     except ValueError as exc:
         flash(request, str(exc))
-        return RedirectResponse("/expense", status_code=303)
+        # Render instead of redirecting so the typed rows survive a rejected save.
+        draft = [
+            dict(zip(("occurred_on", "pot", "amount", "category", "note"), values))
+            for values in zip(occurred_on, pot, amount, category, note)
+        ]
+        return page(
+            request,
+            "expense.html",
+            categories=CATEGORY_LABELS,
+            pots=EXPENSE_POTS,
+            draft=draft,
+            confirmed_ten=bool(confirm_ten),
+        )
 
 
 @app.get(
