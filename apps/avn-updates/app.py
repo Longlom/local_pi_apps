@@ -19,6 +19,7 @@ from urllib.parse import urlencode
 
 import config
 import db
+import games
 from extract import trim_url
 from lock import lock_holder
 
@@ -106,23 +107,27 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
     app.mount("/images", StaticFiles(directory=str(images_dir)), name="images")
     app.mount("/static", StaticFiles(directory=str(APP_DIR / "static")), name="static")
 
-    def back(q: str, view: str) -> RedirectResponse:
+    def back(q: str, view: str, group: str = "") -> RedirectResponse:
         params = {}
         if q:
             params["q"] = q
         if view != "new":
             params["status"] = view
+        if group == "1":
+            params["group"] = "1"
         url = "/" + ("?" + urlencode(params) if params else "")
         return RedirectResponse(url, status_code=303)
 
     @app.get("/")
-    def index(request: Request, q: str = "", status: str = "new"):
+    def index(request: Request, q: str = "", status: str = "new",
+              group: str = ""):
         if status not in VIEWS:
             status = "new"
         t = now()
         conn = db.connect(db_path)
         try:
             posts = db.list_posts(conn, q=q.strip(), status=status, limit=MAX_POSTS + 1)
+            known = games.known_games(db.all_texts(conn)) if group == "1" else set()
             last = db.last_run(conn)
             last_ok = db.last_ok_run(conn)
             gap_possible = db.has_run_error_since(conn, "gap_possible", int(t - GAP_WINDOW_S))
@@ -141,8 +146,11 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
             if failed or stale:
                 problem = {"error": error if failed and error else "no recent successful run",
                            "last_ok": fmt_when(ok_ts, t) if ok_ts is not None else "never"}
+        grouped = group == "1"
         ctx = {
             "posts": posts,
+            "group": grouped,
+            "groups": games.group_posts(posts, known) if grouped else [],
             "truncated": truncated,
             "shown": len(posts),
             "q": q,
@@ -159,13 +167,13 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
 
     @app.post("/posts/{post_id}/status")
     def post_status(post_id: int, status: str = Form(...), q: str = Form(""),
-                    view: str = Form("new")):
+                    view: str = Form("new"), group: str = Form("")):
         conn = db.connect(db_path)
         try:
             db.set_status(conn, post_id, status)
         finally:
             conn.close()
-        return back(q, view if view in VIEWS else "new")
+        return back(q, view if view in VIEWS else "new", group)
 
     @app.post("/collect")
     def collect():

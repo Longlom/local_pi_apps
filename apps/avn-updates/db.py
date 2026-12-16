@@ -193,6 +193,10 @@ def list_posts(conn: sqlite3.Connection, q: str = "", status: str = "new",
     return posts
 
 
+def all_texts(conn: sqlite3.Connection) -> list[str]:
+    return [r["text"] or "" for r in conn.execute("SELECT text FROM posts")]
+
+
 def set_status(conn: sqlite3.Connection, post_id: int, status: str) -> None:
     if status not in STATUSES:
         raise ValueError("unknown status: %r" % (status,))

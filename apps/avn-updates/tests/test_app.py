@@ -176,5 +176,40 @@ class AppTest(unittest.TestCase):
         self.assertIn("Эпизода", html)
 
 
+    def _headings(self, html):
+        import re
+        return re.findall(r'<section id="game-([^"]+)"', html)
+
+    def test_group_view_headings(self):
+        html = self.client.get("/?status=all&group=1").text
+        slugs = self._headings(html)
+        self.assertIn("herotherside", slugs)
+        self.assertEqual(slugs[-1], "other")
+        games = slugs[:-1]
+        self.assertEqual(games, sorted(games))
+        self.assertGreater(html.index('id="game-other"'), html.index('id="game-%s"' % games[-1]))
+
+    def test_group_respects_status_filter(self):
+        row = self.conn.execute("SELECT post_id FROM posts WHERE text LIKE '%#artemis_status@%'").fetchone()
+        self.conn.execute("UPDATE posts SET status='used' WHERE post_id=?", (row["post_id"],))
+        self.assertNotIn("game-artemis", self.client.get("/?group=1").text)
+        self.assertIn("game-artemis", self.client.get("/?group=1&status=used").text)
+
+    def test_group_off_unchanged(self):
+        self.assertNotIn('id="game-', self.client.get("/?status=all").text)
+
+    def test_group_kept_in_status_forms(self):
+        html = self.client.get("/?group=1").text
+        self.assertIn('name="group" value="1"', html)
+        r = self.client.post("/posts/%d/status" % self.posts[0].post_id,
+                             data={"status": "used", "q": "", "view": "new", "group": "1"},
+                             follow_redirects=False)
+        self.assertEqual(r.headers["location"], "/?group=1")
+        r = self.client.post("/posts/%d/status" % self.posts[1].post_id,
+                             data={"status": "used", "q": "", "view": "new"},
+                             follow_redirects=False)
+        self.assertEqual(r.headers["location"], "/")
+
+
 if __name__ == "__main__":
     unittest.main()
