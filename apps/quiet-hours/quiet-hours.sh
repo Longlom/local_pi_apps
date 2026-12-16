@@ -58,11 +58,22 @@ leave_quiet() {
 
 cmd="${1:-auto}"
 case "$cmd" in
+  # The Pi has no RTC: after boot NTP can jump the clock past 01:00 / 08:00
+  # and fire both timers at once. So start/end only act if the real time
+  # agrees; otherwise they would stop apps in the middle of the day.
   start)
-    enter_quiet
+    if in_quiet_window; then
+      enter_quiet
+    else
+      echo "Ignoring 'start' outside quiet window ($(date))"
+    fi
     ;;
   end)
-    leave_quiet
+    if in_quiet_window; then
+      echo "Ignoring 'end' inside quiet window ($(date))"
+    else
+      leave_quiet
+    fi
     ;;
   auto)
     if in_quiet_window; then

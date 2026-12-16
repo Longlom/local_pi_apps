@@ -2,37 +2,76 @@
 {% block title %}{% if entry %}Edit income{% else %}Add income{% endif %}{% endblock %}
 {% block body %}
 <h1>{% if entry %}Edit income{% else %}Add income{% endif %}</h1>
+{% if not entry %}
+<p class="muted">Add one paycheck or several. Blank rows are skipped. All rows save together.</p>
+{% endif %}
 <form method="post" action="{% if entry %}/income/{{ entry.id }}{% else %}/income{% endif %}" id="income-form">
+  {% if entry %}
   <label>Date
-    <input type="date" name="occurred_on" value="{{ entry.occurred_on if entry else today }}" required />
+    <input type="date" name="occurred_on" value="{{ entry.occurred_on }}" required />
   </label>
   <label>Source
     <select name="source">
-      <option value="job_5" {% if entry and entry.source == "job_5" %}selected{% endif %}>Job — 5th</option>
-      <option value="job_20" {% if entry and entry.source == "job_20" %}selected{% endif %}>Job — 20th</option>
-      <option value="extra" {% if entry and entry.source == "extra" %}selected{% endif %}>Extra</option>
+      <option value="job_5" {% if entry.source == "job_5" %}selected{% endif %}>Job — 5th</option>
+      <option value="job_20" {% if entry.source == "job_20" %}selected{% endif %}>Job — 20th</option>
+      <option value="extra" {% if entry.source == "extra" %}selected{% endif %}>Extra</option>
     </select>
   </label>
   <label>Gross ({{ base_currency }})
     <input type="text" inputmode="decimal" name="gross" id="gross" required placeholder="0.00"
-           value="{{ field(entry.gross_cents) if entry else '' }}" />
+           value="{{ field(entry.gross_cents) }}" />
   </label>
   <label>10% pot
     <input type="text" inputmode="decimal" name="ten" id="ten" required
-           value="{{ field(entry.ten_cents) if entry else '' }}" />
+           value="{{ field(entry.ten_cents) }}" />
   </label>
   <label>Everyday
     <input type="text" inputmode="decimal" name="everyday" id="everyday" required
-           value="{{ field(entry.everyday_cents) if entry else '' }}" />
+           value="{{ field(entry.everyday_cents) }}" />
   </label>
   <label>Savings bank
     <input type="text" inputmode="decimal" name="savings" id="savings" required
-           value="{{ field(entry.savings_cents) if entry else '' }}" />
+           value="{{ field(entry.savings_cents) }}" />
   </label>
   <p class="muted" id="split-hint">10% + everyday + savings must equal gross.</p>
   <label>Note
-    <input type="text" name="note" maxlength="200" value="{{ entry.note if entry else '' }}" />
+    <input type="text" name="note" maxlength="200" value="{{ entry.note }}" />
   </label>
+  {% else %}
+  <div id="income-rows" class="batch-rows">
+    <fieldset class="batch-row">
+      <legend>Income 1</legend>
+      <label>Date
+        <input type="date" name="occurred_on" value="{{ today }}" required />
+      </label>
+      <label>Source
+        <select name="source">
+          <option value="job_5">Job — 5th</option>
+          <option value="job_20">Job — 20th</option>
+          <option value="extra">Extra</option>
+        </select>
+      </label>
+      <label>Gross ({{ base_currency }})
+        <input type="text" inputmode="decimal" name="gross" class="gross" placeholder="0.00" />
+      </label>
+      <label>10% pot
+        <input type="text" inputmode="decimal" name="ten" class="ten" placeholder="0.00" />
+      </label>
+      <label>Everyday
+        <input type="text" inputmode="decimal" name="everyday" class="everyday" placeholder="0.00" />
+      </label>
+      <label>Savings bank
+        <input type="text" inputmode="decimal" name="savings" class="savings" placeholder="0.00" />
+      </label>
+      <p class="muted split-hint">10% + everyday + savings must equal gross.</p>
+      <label>Note
+        <input type="text" name="note" maxlength="200" />
+      </label>
+      <button type="button" class="btn secondary row-remove hidden">Remove</button>
+    </fieldset>
+  </div>
+  <button type="button" class="btn secondary" id="add-income-row">Add another</button>
+  {% endif %}
   <div class="form-actions">
     <button type="submit" class="btn">{% if entry %}Save changes{% else %}Save income{% endif %}</button>
     {% if entry %}
@@ -44,45 +83,95 @@
 {% if entry %}
 <form id="income-delete" method="post" action="/income/{{ entry.id }}/delete"
       onsubmit="return confirm('Delete this income? Pot balances will go down by this split.');"></form>
-{% endif %}
 <script>
   const gross = document.getElementById("gross");
   const ten = document.getElementById("ten");
   const everyday = document.getElementById("everyday");
   const savings = document.getElementById("savings");
   const hint = document.getElementById("split-hint");
-  const editing = {{ "true" if entry else "false" }};
-
   function num(el) {
     return parseFloat((el.value || "0").replace(",", ".")) || 0;
-  }
-  function money(n) {
-    return n.toFixed(2);
-  }
-  async function fillTen() {
-    const res = await fetch("/api/ten-percent?gross=" + encodeURIComponent(gross.value || "0"));
-    const data = await res.json();
-    ten.value = money(data.ten / 100);
-    const rest = data.rest / 100;
-    if (!everyday.value) everyday.value = money(rest);
-    syncHint();
   }
   function syncHint() {
     const g = num(gross);
     const sum = num(ten) + num(everyday) + num(savings);
     const diff = Math.round((g - sum) * 100) / 100;
-    if (!g) {
-      hint.textContent = "10% + everyday + savings must equal gross.";
-      return;
-    }
-    if (diff === 0) hint.textContent = "Split adds up.";
-    else hint.textContent = "Off by " + money(diff) + " (positive = leftover to assign).";
-  }
-  if (!editing) {
-    gross.addEventListener("change", fillTen);
-    gross.addEventListener("blur", fillTen);
+    if (!g) hint.textContent = "10% + everyday + savings must equal gross.";
+    else if (diff === 0) hint.textContent = "Split adds up.";
+    else hint.textContent = "Off by " + diff.toFixed(2) + " (positive = leftover to assign).";
   }
   [ten, everyday, savings, gross].forEach((el) => el.addEventListener("input", syncHint));
   syncHint();
 </script>
+{% else %}
+<script>
+  const rows = document.getElementById("income-rows");
+  const addButton = document.getElementById("add-income-row");
+
+  function money(n) { return n.toFixed(2); }
+  function num(el) { return parseFloat((el.value || "0").replace(",", ".")) || 0; }
+
+  function syncRow(row) {
+    const hint = row.querySelector(".split-hint");
+    const g = num(row.querySelector(".gross"));
+    const sum = num(row.querySelector(".ten")) + num(row.querySelector(".everyday")) + num(row.querySelector(".savings"));
+    const diff = Math.round((g - sum) * 100) / 100;
+    if (!g) hint.textContent = "10% + everyday + savings must equal gross.";
+    else if (diff === 0) hint.textContent = "Split adds up.";
+    else hint.textContent = "Off by " + money(diff) + " (positive = leftover to assign).";
+  }
+
+  async function fillTen(row) {
+    const gross = row.querySelector(".gross");
+    const everyday = row.querySelector(".everyday");
+    const res = await fetch("/api/ten-percent?gross=" + encodeURIComponent(gross.value || "0"));
+    const data = await res.json();
+    row.querySelector(".ten").value = money(data.ten / 100);
+    if (!everyday.value) everyday.value = money(data.rest / 100);
+    syncRow(row);
+  }
+
+  function renumber() {
+    const items = [...rows.querySelectorAll(".batch-row")];
+    items.forEach((row, index) => {
+      row.querySelector("legend").textContent = "Income " + (index + 1);
+      row.querySelector(".row-remove").classList.toggle("hidden", items.length === 1);
+    });
+  }
+
+  function bind(row) {
+    const gross = row.querySelector(".gross");
+    gross.addEventListener("change", () => fillTen(row));
+    gross.addEventListener("blur", () => fillTen(row));
+    row.querySelectorAll(".gross, .ten, .everyday, .savings").forEach((el) => {
+      el.addEventListener("input", () => syncRow(row));
+    });
+    row.querySelector(".row-remove").addEventListener("click", () => {
+      if (rows.querySelectorAll(".batch-row").length === 1) return;
+      row.remove();
+      renumber();
+    });
+    syncRow(row);
+  }
+
+  addButton.addEventListener("click", () => {
+    const source = rows.querySelector(".batch-row:last-child");
+    const copy = source.cloneNode(true);
+    const previousDate = source.querySelector("[name=occurred_on]").value;
+    const previousSource = source.querySelector("[name=source]").value;
+    copy.querySelectorAll("input").forEach((input) => {
+      if (input.type === "date") input.value = previousDate;
+      else input.value = "";
+    });
+    copy.querySelector("[name=source]").value = previousSource;
+    rows.appendChild(copy);
+    bind(copy);
+    renumber();
+    copy.querySelector(".gross").focus();
+  });
+
+  bind(rows.querySelector(".batch-row"));
+  renumber();
+</script>
+{% endif %}
 {% endblock %}

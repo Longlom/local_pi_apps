@@ -1,0 +1,10 @@
+[
+  {
+    "id": "cam",
+    "label": "IP camera"
+  },
+  {
+    "id": "usb",
+    "label": "USB camera"
+  }
+]

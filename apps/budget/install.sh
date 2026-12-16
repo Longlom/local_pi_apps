@@ -16,7 +16,8 @@ chmod +x "$APP_DIR/run.sh"
 
 if command -v apt-get >/dev/null 2>&1; then
   apt-get update -y
-  DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-venv python3-pip
+  DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    python3 python3-venv python3-pip tesseract-ocr tesseract-ocr-rus
 fi
 
 if [[ ! -f "$APP_DIR/config.env" ]]; then

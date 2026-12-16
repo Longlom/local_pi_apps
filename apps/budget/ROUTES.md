@@ -1,6 +1,6 @@
 # Rasp Budget — Route Reference
 
-All 21 endpoints exposed by `app.py`. Every mutating route follows the same
+All 23 endpoints exposed by `app.py`. Every mutating route follows the same
 shape: validate in Python, write inside one `db.session()` transaction,
 flash a message into the signed session cookie, then issue a 303 redirect
 (so a page reload never resubmits a form).
@@ -49,10 +49,13 @@ spending, and savings.
 Renders `income.html` (blank).
 
 ### `POST /income`
-- **Payload:** `occurred_on:date` · `source:enum{job_5|job_20|extra}` ·
-  `gross:money` · `ten:money` · `everyday:money` · `savings:money` · `note:text?`
-- **Rule:** `ten + everyday + savings` must equal `gross` exactly, none may be negative.
-- **Writes:** `incomes` (1 row) + `allocations` (3 rows: ten, everyday, savings)
+- **Payload:** repeated fields, one set per row: `occurred_on:date` ·
+  `source:enum{job_5|job_20|extra}` · `gross:money` · `ten:money` ·
+  `everyday:money` · `savings:money` · `note:text?`
+- **Rule:** blank rows (no gross, split, or note) are skipped. Each filled row
+  must split exactly. The whole batch is one transaction — if any row fails,
+  nothing is saved. The error names the row (`Income 2: …`).
+- **Writes:** one `incomes` row + 3 `allocations` per filled row
 - **Response:** redirect `/` (ok) · redirect `/income` (error, flashed)
 
 ### `GET /income/{id}`
@@ -82,12 +85,28 @@ it isn't meant to be touched casually.
 Renders `expense.html` (12 categories).
 
 ### `POST /expense`
-- **Payload:** `occurred_on:date` · `pot:enum{8 pots}` · `amount:money` ·
-  `category:enum{12}` · `note:text?` · `confirm_ten:bool?`
-- **Rule:** `amount > 0`; category required; spending from `ten` / `ten_usd`
-  needs `confirm_ten` checked; the pot must hold enough.
-- **Writes:** `expenses` (1 row)
+- **Payload:** repeated fields, one set per row: `occurred_on:date` ·
+  `pot:enum{8 pots}` · `amount:money` · `category:enum{12}` · `note:text?` ·
+  plus one `confirm_ten:bool?` for the whole form
+- **Rule:** rows with no amount and no note are skipped. Each filled row needs
+  `amount > 0` and a category. Spending from `ten` / `ten_usd` needs
+  `confirm_ten`. Balances are checked in order, so later rows see earlier
+  spends. The batch is one transaction. The error names the row (`Expense 2: …`).
+- **Writes:** one `expenses` row per filled row
 - **Response:** redirect `/` (ok) · redirect `/expense` (error)
+
+### `GET /expense/import`
+Renders the local bank-screenshot upload form.
+
+### `POST /expense/import`
+- **Payload:** `screenshot:file` (PNG, JPEG, or WebP; maximum 12 MB) ·
+  `reference_date:date`
+- **Processing:** runs Tesseract locally with Russian and English models,
+  extracts negative RUB transactions, infers dates and categories, then deletes
+  the temporary image.
+- **Response:** renders a review form containing repeated `/expense` fields.
+  The user can remove a bad row or add one OCR missed. A blank added row is
+  ignored. Nothing is written until that form is submitted.
 
 ### `GET /expense/{id}`
 Renders `expense.html` prefilled.
@@ -107,8 +126,9 @@ Renders `expense.html` prefilled.
 
 ## Transfers
 
-Move rubles from Everyday into a savings account without counting it as
-spending.
+Move rubles between Everyday and a savings account without counting it as
+spending. Money leaving Everyday counts toward **Managed to save**; money
+moved back reduces that month's saved total.
 
 ### `GET /transfer`
 Renders `transfer.html`.
@@ -116,14 +136,14 @@ Renders `transfer.html`.
 - **Query:** `to:enum{ten|savings|daughter} = savings`
 
 ### `POST /transfer`
-- **Payload:** `occurred_on:date` · `to_pot:enum{ten|savings|daughter}` ·
-  `amount:money` · `note:text?`
-- **Rule:** `amount > 0`; everyday must hold enough.
-- **Writes:** `transfers` (1 row)
+- **Payload:** `occurred_on:date` · `direction:enum{to_savings|to_everyday}` ·
+  `account:enum{ten|savings|daughter}` · `amount:money` · `note:text?`
+- **Rule:** `amount > 0`. Into savings, Everyday must hold enough. Back to
+  everyday, the chosen account must hold enough.
+- **Writes:** `transfers` (1 row, `from_pot` and `to_pot`)
 - **Response:** redirect `/` (ok) · redirect `/transfer?to=…` (error)
 
-Transfers appear in the month ledger under **Income** and count toward
-**Managed to save** for the month.
+Transfers appear in the month ledger under **Income**.
 
 ---
 

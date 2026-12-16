@@ -80,7 +80,7 @@
             {% elif item.kind == 'income_savings' %}
               Paycheck → savings · {{ source_label(item.source) }}
             {% elif item.kind == 'transfer' %}
-              Move from Everyday → {{ pot_label(item.to_pot) }}
+              {% if item.from_pot == 'everyday' %}Move from Everyday → {{ pot_label(item.to_pot) }}{% else %}Move from {{ pot_label(item.from_pot) }} → Everyday{% endif %}
             {% else %}
               Bought USD · {{ fmt_usd(item.usd_cents) }} for {{ fmt(item.amount_cents) }}
             {% endif %}
@@ -250,6 +250,20 @@
               <div class="pot-flow-track out"><div style="width: {{ row.out_pct }}%"></div></div>
               <span class="pot-flow-amount">{% if row.currency == 'USD' %}{{ fmt_usd(row.out_cents) }}{% else %}{{ fmt(row.out_cents) }}{% endif %}</span>
             </div>
+            {% if row.entries %}
+            <div class="pot-flow-items">
+              {% for item in row.entries %}
+              {% set cls = 'spend' if item.amount_cents < 0 else ('fx' if item.kind != 'income' else '') %}
+              {% if item.href %}<a class="row {{ cls }}" href="{{ item.href }}">{% else %}<article class="row {{ cls }}">{% endif %}
+                <div>
+                  <strong>{% if item.amount_cents > 0 %}+{% endif %}{% if row.currency == 'USD' %}{{ fmt_usd(item.amount_cents) }}{% else %}{{ fmt(item.amount_cents) }}{% endif %}</strong>
+                  <span>{{ item.detail }} · {{ item.occurred_on }}</span>
+                  {% if item.note %}<span>{{ item.note }}</span>{% endif %}
+                </div>
+              {% if item.href %}</a>{% else %}</article>{% endif %}
+              {% endfor %}
+            </div>
+            {% endif %}
           </div>
           {% endif %}
         {% endfor %}
@@ -258,6 +272,75 @@
       {% endif %}
     </div>
     {% endfor %}
+  </article>
+
+  <article class="chart-card">
+    <h2>Day by day</h2>
+    {% if cashflow %}
+    <div class="cashflow-chart is-{{ cashflow.tone }}" id="cashflow-chart"
+         data-width="{{ cashflow.width }}" data-height="{{ cashflow.height }}">
+      <div class="cf-quote">
+        <div class="cf-quote-top">
+          <span class="cf-quote-label">Net this month</span>
+          <span class="cf-quote-asof" data-cf-asof>{{ cashflow.end_when }}</span>
+        </div>
+        <strong class="cf-quote-value" data-cf-value aria-live="polite">{{ cashflow.end_label }}</strong>
+        <p class="cf-quote-meta">
+          <span data-cf-change class="{{ 'is-up' if cashflow.events[-1].delta_cents > 0 else 'is-down' }}">{{ cashflow.events[-1].delta_label }}</span>
+          <span data-cf-detail>{{ cashflow.events[-1].label }}</span>
+        </p>
+      </div>
+      <div class="cf-plot">
+        <svg viewBox="0 0 {{ cashflow.width }} {{ cashflow.height }}" role="img"
+             aria-label="Running total of {{ nav.label }} income and spending, {{ cashflow.end_label }} net so far">
+          <defs>
+            <linearGradient id="cf-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="{{ '#36BEB0' if cashflow.tone == 'up' else '#E8583A' }}" stop-opacity="0.38"></stop>
+              <stop offset="100%" stop-color="{{ '#36BEB0' if cashflow.tone == 'up' else '#E8583A' }}" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          {% for tick in cashflow.y_ticks %}
+          <line class="cf-grid" x1="{{ cashflow.pad_l }}" y1="{{ tick.y }}"
+                x2="{{ cashflow.width - cashflow.pad_r }}" y2="{{ tick.y }}"></line>
+          <text class="cf-y-label" x="{{ cashflow.width - cashflow.pad_r + 8 }}" y="{{ tick.y }}" dy="0.35em">{{ tick.label }}</text>
+          {% endfor %}
+          <line class="cf-zero" x1="{{ cashflow.pad_l }}" y1="{{ cashflow.zero_y }}"
+                x2="{{ cashflow.width - cashflow.pad_r }}" y2="{{ cashflow.zero_y }}"></line>
+          <path class="cf-area" d="{{ cashflow.area_path }}"></path>
+          <path class="cf-line" d="{{ cashflow.line_path }}"></path>
+          <g class="cf-crosshair" hidden>
+            <line class="cf-hair" y1="{{ cashflow.pad_t }}" y2="{{ cashflow.height - cashflow.pad_b }}"></line>
+            <circle class="cf-focus" r="5.5"></circle>
+          </g>
+        </svg>
+        <div class="cf-x-axis" aria-hidden="true">
+          {% for tick in cashflow.x_ticks %}
+          <span style="left: {{ (tick.x / cashflow.width * 100) | round(2) }}%">{{ tick.label }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="cf-controls">
+        <label class="cf-slider-wrap">
+          <span class="cf-slider-label">Through the month</span>
+          <input type="range" class="cf-slider" data-cf-slider
+                 min="0" max="{{ cashflow.scrub|length - 1 }}"
+                 value="{{ cashflow.scrub|length - 1 }}"
+                 aria-valuemin="0"
+                 aria-valuemax="{{ cashflow.scrub|length - 1 }}"
+                 aria-label="Move through this month" />
+        </label>
+        <div class="cf-step">
+          <button type="button" class="btn secondary cf-step-btn" data-cf-prev aria-label="Previous move">←</button>
+          <p class="cf-step-status" data-cf-status></p>
+          <button type="button" class="btn secondary cf-step-btn" data-cf-next aria-label="Next move">→</button>
+        </div>
+        <a class="btn cf-open" data-cf-open href="{{ cashflow.events[-1].href }}">Open {{ cashflow.events[-1].label }}</a>
+      </div>
+    </div>
+    <script type="application/json" id="cashflow-data">{{ cashflow.scrub | tojson }}</script>
+    {% else %}
+    <p class="muted">No income or local spending recorded this month yet.</p>
+    {% endif %}
   </article>
 
   <article class="chart-card">
@@ -393,7 +476,7 @@
     <article class="row fx">
       <div>
         <strong>{{ fmt(row.amount_cents) }}</strong>
-        <span>Moved from Everyday to {{ pot_label(row.to_pot) }} · {{ row.occurred_on }}</span>
+        <span>{% if row.from_pot == 'everyday' %}Moved from Everyday to {{ pot_label(row.to_pot) }}{% else %}Moved from {{ pot_label(row.from_pot) }} to Everyday{% endif %} · {{ row.occurred_on }}</span>
         {% if row.note %}<span>{{ row.note }}</span>{% endif %}
       </div>
     </article>
@@ -457,5 +540,80 @@
   if (drill) {
     drill.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  function makeCashflowChart(container) {
+    if (!container) return;
+    const svg = container.querySelector("svg");
+    const dataEl = document.getElementById("cashflow-data");
+    if (!svg || !dataEl) return;
+    const points = JSON.parse(dataEl.textContent);
+    if (!points.length) return;
+    const width = parseFloat(container.dataset.width);
+    const valueEl = container.querySelector("[data-cf-value]");
+    const changeEl = container.querySelector("[data-cf-change]");
+    const detailEl = container.querySelector("[data-cf-detail]");
+    const asofEl = container.querySelector("[data-cf-asof]");
+    const openEl = container.querySelector("[data-cf-open]");
+    const slider = container.querySelector("[data-cf-slider]");
+    const prevBtn = container.querySelector("[data-cf-prev]");
+    const nextBtn = container.querySelector("[data-cf-next]");
+    const statusEl = container.querySelector("[data-cf-status]");
+    const hair = svg.querySelector(".cf-crosshair");
+    const hairLine = svg.querySelector(".cf-hair");
+    const focus = svg.querySelector(".cf-focus");
+    const last = points.length - 1;
+    let selected = last;
+
+    function show(index) {
+      index = Math.max(0, Math.min(last, index));
+      const point = points[index];
+      selected = index;
+      changeEl.classList.toggle("is-down", point.delta_cents < 0);
+      changeEl.classList.toggle("is-up", point.delta_cents > 0);
+      valueEl.textContent = point.cum_label;
+      asofEl.textContent = point.when;
+      changeEl.textContent = point.delta_label;
+      detailEl.textContent = point.label;
+      slider.value = String(index);
+      slider.setAttribute("aria-valuenow", String(index));
+      slider.setAttribute("aria-valuetext", point.when + " · " + point.cum_label);
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === last;
+      if (point.kind === "start") {
+        statusEl.textContent = "Start of month";
+        openEl.classList.add("hidden");
+        openEl.removeAttribute("href");
+      } else {
+        statusEl.textContent = "Move " + index + " of " + last;
+        openEl.classList.remove("hidden");
+        openEl.href = point.href;
+        openEl.textContent = "Open " + point.label + " · " + point.delta_label;
+      }
+      hair.hidden = false;
+      hairLine.setAttribute("x1", point.x);
+      hairLine.setAttribute("x2", point.x);
+      focus.setAttribute("cx", point.x);
+      focus.setAttribute("cy", point.y);
+    }
+
+    function indexAt(clientX) {
+      const rect = svg.getBoundingClientRect();
+      const x = rect.width ? ((clientX - rect.left) / rect.width) * width : 0;
+      let i = 0;
+      for (let n = 0; n < points.length; n++) {
+        if (points[n].x <= x) i = n;
+        else break;
+      }
+      return i;
+    }
+
+    slider.addEventListener("input", () => show(Number(slider.value)));
+    prevBtn.addEventListener("click", () => show(selected - 1));
+    nextBtn.addEventListener("click", () => show(selected + 1));
+    svg.addEventListener("click", (e) => show(indexAt(e.clientX)));
+    show(last);
+  }
+
+  makeCashflowChart(document.getElementById("cashflow-chart"));
 </script>
 {% endblock %}

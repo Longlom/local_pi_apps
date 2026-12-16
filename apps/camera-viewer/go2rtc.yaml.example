@@ -12,8 +12,17 @@ webrtc:
   candidates:
     - 192.168.3.42:8555
 
+ffmpeg:
+  h264/v4l2m2m: "-c:v h264_v4l2m2m -pix_fmt:v yuv420p -num_output_buffers 32 -num_capture_buffers 32 -g 50 -bf 0 -b:v 3M"
+  opus/mic: "-c:a libopus -application:a lowdelay -ar:a 48000 -ac:a 1"
+
 streams:
   cam:
     - "ffmpeg:rtsp://192.168.3.27:554/live/ch00_0#video=copy#audio=aac"
     - "ffmpeg:cam#audio=opus"
     - "ffmpeg:cam#video=mjpeg"
+  usb:
+    - "exec:ffmpeg -hide_banner -v error -fflags nobuffer -flags low_delay -f v4l2 -input_format mjpeg -video_size 1920x1080 -framerate 30 -i /dev/video0 -c:v h264_v4l2m2m -pix_fmt:v yuv420p -num_output_buffers 32 -num_capture_buffers 32 -g 50 -bf 0 -b:v 3M -an -f h264 -"
+    - "ffmpeg:device?audio=plughw:Webcam,0&channels=1#audio=aac"
+    - "ffmpeg:usb#audio=opus/mic#async"
+    - "ffmpeg:usb#video=mjpeg"

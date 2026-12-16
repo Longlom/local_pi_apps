@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Import bank screenshot{% endblock %}
+{% block body %}
+<h1>Import bank screenshot</h1>
+
+{% if reviewing %}
+<p class="muted">
+  {% if transactions %}
+  OCR found {{ transactions|length }} expenses. Check every date, amount, category,
+  and description before saving—local OCR misses lines.
+  {% else %}
+  OCR found nothing it could save.
+  {% endif %}
+  Add any payment it skipped. A blank row is ignored.
+</p>
+<form method="post" action="/expense" id="import-review">
+  <div class="batch-rows" id="import-rows">
+    {% for row in transactions %}
+    <fieldset class="batch-row">
+      <legend>Expense {{ loop.index }}</legend>
+      <label>Date
+        <input type="date" name="occurred_on" value="{{ row.occurred_on }}" required />
+      </label>
+      <label>From
+        <select name="pot" class="pot">
+          <option value="everyday" selected>Everyday</option>
+          <option value="savings">Savings bank</option>
+          <option value="savings_usd">Savings USD</option>
+          <option value="daughter">Daughter</option>
+          <option value="daughter_usd">Daughter USD</option>
+          <option value="usd">USD cash</option>
+          <option value="ten">10% (think twice)</option>
+          <option value="ten_usd">10% USD (think twice)</option>
+        </select>
+      </label>
+      <label>Amount
+        <input type="text" inputmode="decimal" name="amount" class="amount" value="{{ row.amount }}" required />
+      </label>
+      <label>Category
+        <select name="category" required>
+          {% for slug, label in categories.items() %}
+          <option value="{{ slug }}" {% if row.category == slug %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Description
+        <input type="text" name="note" maxlength="200" value="{{ row.note }}" />
+      </label>
+      <button type="button" class="btn secondary row-remove">Remove</button>
+    </fieldset>
+    {% endfor %}
+  </div>
+  <button type="button" class="btn secondary" id="add-import-row">Add expense</button>
+  <label class="check hidden" id="ten-confirm">
+    <input type="checkbox" name="confirm_ten" value="1" />
+    I checked the rows that spend from the 10% pot
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="btn">Save expenses</button>
+    <a class="btn secondary" href="/expense/import">Start over</a>
+  </div>
+</form>
+<template id="import-row-template">
+  <fieldset class="batch-row">
+    <legend>Expense</legend>
+    <label>Date
+      <input type="date" name="occurred_on" value="{{ reference_date or today }}" required />
+    </label>
+    <label>From
+      <select name="pot" class="pot">
+        <option value="everyday" selected>Everyday</option>
+        <option value="savings">Savings bank</option>
+        <option value="savings_usd">Savings USD</option>
+        <option value="daughter">Daughter</option>
+        <option value="daughter_usd">Daughter USD</option>
+        <option value="usd">USD cash</option>
+        <option value="ten">10% (think twice)</option>
+        <option value="ten_usd">10% USD (think twice)</option>
+      </select>
+    </label>
+    <label>Amount
+      <input type="text" inputmode="decimal" name="amount" class="amount" placeholder="0.00" />
+    </label>
+    <label>Category
+      <select name="category" required>
+        {% for slug, label in categories.items() %}
+        <option value="{{ slug }}" {% if slug == "other" %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Description
+      <input type="text" name="note" maxlength="200" />
+    </label>
+    <button type="button" class="btn secondary row-remove">Remove</button>
+  </fieldset>
+</template>
+<script>
+  const rows = document.getElementById("import-rows");
+  const confirmBox = document.getElementById("ten-confirm");
+  const saveButton = document.querySelector("#import-review button[type=submit]");
+  const addButton = document.getElementById("add-import-row");
+  const blank = document.getElementById("import-row-template");
+
+  function filled(row) {
+    return row.querySelector(".amount").value.trim() !== "";
+  }
+
+  function update() {
+    const items = [...rows.querySelectorAll(".batch-row")];
+    items.forEach((row, index) => {
+      row.querySelector("legend").textContent = "Expense " + (index + 1);
+    });
+    const ready = items.filter(filled);
+    const needsConfirmation = items.some((row) =>
+      ["ten", "ten_usd"].includes(row.querySelector(".pot").value)
+    );
+    confirmBox.classList.toggle("hidden", !needsConfirmation);
+    saveButton.disabled = ready.length === 0;
+    saveButton.textContent = "Save " + ready.length + (ready.length === 1 ? " expense" : " expenses");
+  }
+
+  function bind(row) {
+    row.querySelector(".row-remove").addEventListener("click", () => {
+      row.remove();
+      update();
+    });
+    row.querySelector(".pot").addEventListener("change", update);
+    row.querySelector(".amount").addEventListener("input", update);
+  }
+
+  addButton.addEventListener("click", () => {
+    const copy = blank.content.firstElementChild.cloneNode(true);
+    const last = rows.querySelector(".batch-row:last-child");
+    if (last) {
+      copy.querySelector("[name=occurred_on]").value = last.querySelector("[name=occurred_on]").value;
+      copy.querySelector("[name=pot]").value = last.querySelector("[name=pot]").value;
+    }
+    rows.appendChild(copy);
+    bind(copy);
+    update();
+    copy.querySelector(".amount").focus();
+  });
+
+  rows.querySelectorAll(".batch-row").forEach(bind);
+  update();
+</script>
+{% else %}
+<p class="muted">
+  Upload a screenshot of your bank’s transaction list. It is processed locally
+  on the Raspberry Pi and deleted immediately after OCR—no image is sent to a cloud service.
+</p>
+<form method="post" action="/expense/import" enctype="multipart/form-data">
+  <label>Screenshot
+    <input type="file" name="screenshot" accept="image/png,image/jpeg,image/webp" required />
+  </label>
+  <label>Screenshot date
+    <input type="date" name="reference_date" value="{{ reference_date or today }}" required />
+  </label>
+  <p class="muted">
+    The screenshot date is used to resolve labels such as “Today” and “Yesterday.”
+    Crop out unrelated content for better results.
+  </p>
+  <button type="submit" class="btn">Read screenshot</button>
+</form>
+{% endif %}
+{% endblock %}

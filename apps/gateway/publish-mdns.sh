@@ -15,7 +15,9 @@ cleanup() {
     kill "$pid" 2>/dev/null || true
   done
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+# A deliberate stop (systemctl stop, quiet hours) is not a failure.
+trap 'exit 0' INT TERM
 
 while read -r name; do
   [[ -z "$name" || "$name" =~ ^# ]] && continue

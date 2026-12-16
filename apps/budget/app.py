@@ -1,18 +1,23 @@
 from __future__ import annotations
 
+import json
 import os
+import tempfile
 from calendar import monthrange
 from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, Form, Query, Request
+from fastapi import FastAPI, File, Form, Query, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from markupsafe import Markup
 from starlette.middleware.sessions import SessionMiddleware
 
+import batch
+import bank_ocr
 import charts
 import db
 import fx
@@ -55,6 +60,16 @@ SOURCE_LABELS = {
     "job_20": "Job (20th)",
     "extra": "Extra income",
 }
+EXPENSE_POTS = (
+    ("everyday", "Everyday"),
+    ("savings", "Savings bank"),
+    ("savings_usd", "Savings USD"),
+    ("daughter", "Daughter"),
+    ("daughter_usd", "Daughter USD"),
+    ("usd", "USD cash"),
+    ("ten", "10% (think twice)"),
+    ("ten_usd", "10% USD (think twice)"),
+)
 CATEGORY_LABELS = {
     "food": "Food",
     "cafes": "Cafes",
@@ -93,6 +108,9 @@ templates.env.globals.update(
     category_label=lambda category: CATEGORY_LABELS.get(category, category),
     base_currency=BASE_CURRENCY,
     static_version=STATIC_VERSION,
+)
+templates.env.filters["tojson"] = lambda value: Markup(
+    json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
 )
 
 
@@ -138,49 +156,89 @@ def counted_totals(
     }
 
 
-def pot_flows(
+def pot_events(
     incomes: list,
     expenses: list,
     trades: list,
     deposits: list,
     transfers: list,
     corrections: list,
-) -> dict[str, dict[str, int]]:
-    flow = {pot: {"in": 0, "out": 0} for pot in db.POTS_ALL}
+) -> dict[str, list[dict]]:
+    items: dict[str, list[dict]] = {pot: [] for pot in db.POTS_ALL}
+
+    def add(pot: str, occurred_on: str, amount_cents: int, kind: str, detail: str, note: str, href: str | None):
+        items[pot].append(
+            {
+                "occurred_on": occurred_on,
+                "amount_cents": amount_cents,
+                "kind": kind,
+                "detail": detail,
+                "note": note or "",
+                "href": href,
+            }
+        )
+
     for row in incomes:
-        flow["ten"]["in"] += int(row["ten_cents"])
-        flow["everyday"]["in"] += int(row["everyday_cents"])
-        flow["savings"]["in"] += int(row["savings_cents"])
+        for pot, cents in (
+            ("ten", row["ten_cents"]),
+            ("everyday", row["everyday_cents"]),
+            ("savings", row["savings_cents"]),
+        ):
+            amount = int(cents)
+            if amount:
+                add(
+                    pot, row["occurred_on"], amount, "income",
+                    SOURCE_LABELS.get(row["source"], row["source"]),
+                    row["note"], f"/income/{row['id']}",
+                )
     for row in expenses:
-        flow[row["pot"]]["out"] += int(row["amount_cents"])
+        add(
+            row["pot"], row["occurred_on"], -int(row["amount_cents"]), "expense",
+            CATEGORY_LABELS.get(row["category"], row["category"] or "Uncategorized"),
+            row["note"], f"/expense/{row['id']}",
+        )
     for row in transfers:
-        flow["everyday"]["out"] += int(row["amount_cents"])
-        flow[row["to_pot"]]["in"] += int(row["amount_cents"])
+        amount = int(row["amount_cents"])
+        add(
+            row["from_pot"], row["occurred_on"], -amount, "transfer",
+            f"Moved to {POT_LABELS.get(row['to_pot'], row['to_pot'])}", row["note"], None,
+        )
+        add(
+            row["to_pot"], row["occurred_on"], amount, "transfer",
+            f"Moved from {POT_LABELS.get(row['from_pot'], row['from_pot'])}", row["note"], None,
+        )
     for row in trades:
-        flow[row["from_pot"]]["out"] += int(row["local_cents"])
-        flow[row["to_pot"]]["in"] += int(row["usd_cents"])
+        add(
+            row["from_pot"], row["occurred_on"], -int(row["local_cents"]), "fx",
+            f"Converted to {format_money(int(row['usd_cents']), 'USD')}", row["note"], None,
+        )
+        add(
+            row["to_pot"], row["occurred_on"], int(row["usd_cents"]), "fx",
+            f"Converted from {format_money(int(row['local_cents']), BASE_CURRENCY)}", row["note"], None,
+        )
     for row in deposits:
         if row["rub_cents"]:
-            flow[row["account"]]["in"] += int(row["rub_cents"])
+            add(row["account"], row["occurred_on"], int(row["rub_cents"]), "deposit", "External deposit", row["note"], None)
         if row["usd_cents"]:
-            flow[f"{row['account']}_usd"]["in"] += int(row["usd_cents"])
+            add(f"{row['account']}_usd", row["occurred_on"], int(row["usd_cents"]), "deposit", "External deposit", row["note"], None)
     for row in corrections:
         delta = int(row["delta_cents"])
-        if delta > 0:
-            flow[row["pot"]]["in"] += delta
-        elif delta < 0:
-            flow[row["pot"]]["out"] += -delta
-    return flow
+        add(row["pot"], row["occurred_on"], delta, "correction", "Correction", row["note"], None)
+
+    for pot in items:
+        items[pot].sort(key=lambda e: e["occurred_on"], reverse=True)
+    return items
 
 
-def account_flows(flow: dict[str, dict[str, int]]) -> list[dict]:
+def account_flows(pot_items: dict[str, list[dict]]) -> list[dict]:
     out = []
     for key, label in db.COUNT_ACCOUNTS:
         rows = []
         for pot in db.ACCOUNT_POTS[key]:
             currency = "USD" if pot in db.POTS_USD else BASE_CURRENCY
-            in_cents = flow[pot]["in"]
-            out_cents = flow[pot]["out"]
+            events = pot_items[pot]
+            in_cents = sum(e["amount_cents"] for e in events if e["amount_cents"] > 0)
+            out_cents = -sum(e["amount_cents"] for e in events if e["amount_cents"] < 0)
             scale = max(in_cents, out_cents, 1)
             rows.append(
                 {
@@ -191,13 +249,14 @@ def account_flows(flow: dict[str, dict[str, int]]) -> list[dict]:
                     "net_cents": in_cents - out_cents,
                     "in_pct": round(in_cents / scale * 100, 1),
                     "out_pct": round(out_cents / scale * 100, 1),
+                    "entries": events,
                 }
             )
         out.append({
             "key": key,
             "label": label,
             "rows": rows,
-            "has_activity": any(r["in_cents"] or r["out_cents"] for r in rows),
+            "has_activity": any(r["entries"] for r in rows),
         })
     return out
 
@@ -259,6 +318,65 @@ def make_rate_chart(rates: list[dict]) -> dict | None:
         y = height - pad - (value - low) * (height - 2 * pad) / spread
         points.append(f"{x:.1f},{y:.1f}")
     return {"points": " ".join(points), "low": low, "high": high}
+
+
+def cashflow_chart(
+    incomes: list, expenses: list, year: int, month: int, today: date | None = None
+) -> dict | None:
+    last_day = monthrange(year, month)[1]
+    today = today or date.today()
+    events: list[dict] = []
+    for row in incomes:
+        label = SOURCE_LABELS.get(row["source"], row["source"])
+        events.append(
+            {
+                "sort": (row["occurred_on"], row["created_at"]),
+                "day": int(row["occurred_on"][8:10]),
+                "kind": "income",
+                "label": label,
+                "delta_cents": int(row["gross_cents"]),
+                "href": f"/income/{row['id']}",
+                "title": (
+                    f"{row['occurred_on']} · {label} "
+                    f"· +{format_money(int(row['gross_cents']), BASE_CURRENCY)}"
+                ),
+            }
+        )
+    for row in expenses:
+        if row["pot"] in db.POTS_USD:
+            continue
+        label = CATEGORY_LABELS.get(row["category"], row["category"] or "Uncategorized")
+        events.append(
+            {
+                "sort": (row["occurred_on"], row["created_at"]),
+                "day": int(row["occurred_on"][8:10]),
+                "kind": "expense",
+                "label": label,
+                "delta_cents": -int(row["amount_cents"]),
+                "href": f"/expense/{row['id']}",
+                "title": (
+                    f"{row['occurred_on']} · {label} "
+                    f"· -{format_money(int(row['amount_cents']), BASE_CURRENCY)}"
+                ),
+            }
+        )
+    if not events:
+        return None
+    events.sort(key=lambda e: e["sort"])
+    if (year, month) == (today.year, today.month):
+        end_day = today.day
+    elif (year, month) > (today.year, today.month):
+        end_day = max(event["day"] for event in events)
+    else:
+        end_day = last_day
+    return charts.cashflow_plot(
+        events,
+        last_day=last_day,
+        end_day=end_day,
+        month=month,
+        currency=BASE_CURRENCY,
+        format_money=format_money,
+    )
 
 
 def month_nav(year: int, month: int) -> dict[str, str]:
@@ -475,8 +593,9 @@ def month_page(
     held_usd = counted["held_usd"]
     held_usd_rub = counted["held_usd_rub"]
 
-    flow = pot_flows(incomes, expenses, trades, deposits, transfers, corrections)
-    flows = account_flows(flow)
+    pot_items = pot_events(incomes, expenses, trades, deposits, transfers, corrections)
+    flows = account_flows(pot_items)
+    cashflow = cashflow_chart(incomes, expenses, year, mon)
 
     detail_totals = {
         "ten": summary["ten"],
@@ -504,6 +623,7 @@ def month_page(
         rate_chart=make_rate_chart(rates),
         stock_views=stock_views,
         flows=flows,
+        cashflow=cashflow,
         month_flow=month_flow,
         cat_bars=cat_bars,
         total_rub=total_rub,
@@ -538,24 +658,33 @@ def income_form(request: Request):
 )
 def income_save(
     request: Request,
-    occurred_on: str = Form(description=DATE_DESC),
-    source: str = Form(description=SOURCE_ENUM),
-    gross: str = Form(description=MONEY_DESC),
-    ten: str = Form(description=f"10% pot allocation. {MONEY_DESC}"),
-    everyday: str = Form(description=f"Everyday pot allocation. {MONEY_DESC}"),
-    savings: str = Form(description=f"Savings pot allocation. {MONEY_DESC}"),
-    note: str = Form("", description="Optional note"),
+    occurred_on: list[str] = Form(description=DATE_DESC),
+    source: list[str] = Form(description=SOURCE_ENUM),
+    gross: list[str] = Form(description=MONEY_DESC),
+    ten: list[str] = Form(description=f"10% pot allocation. {MONEY_DESC}"),
+    everyday: list[str] = Form(description=f"Everyday pot allocation. {MONEY_DESC}"),
+    savings: list[str] = Form(description=f"Savings pot allocation. {MONEY_DESC}"),
+    note: list[str] = Form(description="Optional note"),
 ):
     try:
-        gross_c = parse_money(gross)
-        ten_c = parse_money(ten)
-        everyday_c = parse_money(everyday)
-        savings_c = parse_money(savings)
+        rows = batch.income_rows(occurred_on, source, gross, ten, everyday, savings, note)
         with db.session(DB_PATH) as conn:
-            db.add_income(
-                conn, occurred_on, gross_c, source, note.strip(), ten_c, everyday_c, savings_c
-            )
-        flash(request, "Income recorded.", "ok")
+            for number, day, src, gross_raw, ten_raw, everyday_raw, savings_raw, row_note in rows:
+                try:
+                    db.add_income(
+                        conn,
+                        day,
+                        parse_money(gross_raw),
+                        src,
+                        row_note,
+                        parse_money(ten_raw),
+                        parse_money(everyday_raw),
+                        parse_money(savings_raw),
+                    )
+                except ValueError as exc:
+                    raise ValueError(f"Income {number}: {exc}") from exc
+        count = len(rows)
+        flash(request, f"{count} income recorded." if count == 1 else f"{count} incomes recorded.", "ok")
         return RedirectResponse("/", status_code=303)
     except ValueError as exc:
         flash(request, str(exc))
@@ -648,7 +777,7 @@ def income_delete(request: Request, income_id: int):
     response_class=HTMLResponse,
 )
 def expense_form(request: Request):
-    return page(request, "expense.html", categories=CATEGORY_LABELS)
+    return page(request, "expense.html", categories=CATEGORY_LABELS, pots=EXPENSE_POTS)
 
 
 @app.post(
@@ -661,33 +790,101 @@ def expense_form(request: Request):
 )
 def expense_save(
     request: Request,
-    occurred_on: str = Form(description=DATE_DESC),
-    pot: str = Form(description=POT_ENUM),
-    amount: str = Form(description=MONEY_DESC),
-    category: str = Form("", description=CATEGORY_ENUM),
-    note: str = Form("", description="Optional note"),
+    occurred_on: list[str] = Form(description=DATE_DESC),
+    pot: list[str] = Form(description=POT_ENUM),
+    amount: list[str] = Form(description=MONEY_DESC),
+    category: list[str] = Form(description=CATEGORY_ENUM),
+    note: list[str] = Form(description="Optional note"),
     confirm_ten: str | None = Form(
         None,
-        description="Required when spending from ten or ten_usd",
+        description="Required when any row spends from ten or ten_usd",
     ),
 ):
     try:
-        amount_c = parse_money(amount)
+        rows = batch.expense_rows(occurred_on, pot, amount, category, note)
         with db.session(DB_PATH) as conn:
-            db.add_expense(
-                conn,
-                occurred_on,
-                pot,
-                amount_c,
-                category.strip(),
-                note.strip(),
-                confirmed_ten=bool(confirm_ten),
-            )
-        flash(request, "Expense recorded.", "ok")
+            for number, day, row_pot, amount_raw, row_category, row_note in rows:
+                try:
+                    db.add_expense(
+                        conn,
+                        day,
+                        row_pot,
+                        parse_money(amount_raw),
+                        row_category,
+                        row_note,
+                        confirmed_ten=bool(confirm_ten),
+                    )
+                except ValueError as exc:
+                    raise ValueError(f"Expense {number}: {exc}") from exc
+        count = len(rows)
+        flash(request, f"{count} expense recorded." if count == 1 else f"{count} expenses recorded.", "ok")
         return RedirectResponse("/", status_code=303)
     except ValueError as exc:
         flash(request, str(exc))
         return RedirectResponse("/expense", status_code=303)
+
+
+@app.get(
+    "/expense/import",
+    tags=["Expense"],
+    summary="Bank screenshot import form",
+    response_class=HTMLResponse,
+)
+def expense_import_form(request: Request):
+    return page(request, "expense_import.html", categories=CATEGORY_LABELS)
+
+
+@app.post(
+    "/expense/import",
+    tags=["Expense"],
+    summary="Extract expenses from a bank screenshot with local OCR",
+    response_class=HTMLResponse,
+)
+async def expense_import_parse(
+    request: Request,
+    screenshot: UploadFile = File(description="PNG, JPEG, or WebP bank screenshot"),
+    reference_date: str = Form(description="Date when the screenshot was taken"),
+):
+    suffix = Path(screenshot.filename or "").suffix.lower()
+    if suffix not in bank_ocr.ALLOWED_SUFFIXES:
+        flash(request, "Upload a PNG, JPEG, or WebP screenshot.")
+        return RedirectResponse("/expense/import", status_code=303)
+    image = await screenshot.read(bank_ocr.MAX_IMAGE_BYTES + 1)
+    await screenshot.close()
+    if not image:
+        flash(request, "The screenshot is empty.")
+        return RedirectResponse("/expense/import", status_code=303)
+    if len(image) > bank_ocr.MAX_IMAGE_BYTES:
+        flash(request, "The screenshot is too large (maximum 12 MB).")
+        return RedirectResponse("/expense/import", status_code=303)
+
+    image_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as temporary:
+            temporary.write(image)
+            image_path = Path(temporary.name)
+        text = bank_ocr.recognize(image_path)
+        try:
+            transactions = bank_ocr.parse_transactions(text, reference_date)
+        except ValueError as exc:
+            if "No expenses were recognized" not in str(exc):
+                raise
+            flash(request, str(exc))
+            transactions = []
+        return page(
+            request,
+            "expense_import.html",
+            categories=CATEGORY_LABELS,
+            transactions=transactions,
+            reviewing=True,
+            reference_date=reference_date,
+        )
+    except ValueError as exc:
+        flash(request, str(exc))
+        return RedirectResponse("/expense/import", status_code=303)
+    finally:
+        if image_path is not None:
+            image_path.unlink(missing_ok=True)
 
 
 @app.get(
@@ -703,7 +900,7 @@ def expense_edit(request: Request, expense_id: int):
     if entry is None:
         flash(request, "Expense not found.")
         return RedirectResponse("/", status_code=303)
-    return page(request, "expense.html", categories=CATEGORY_LABELS, entry=entry)
+    return page(request, "expense.html", categories=CATEGORY_LABELS, pots=EXPENSE_POTS, entry=entry)
 
 
 @app.post(
@@ -796,10 +993,15 @@ def transfer_form(
 def transfer_save(
     request: Request,
     occurred_on: str = Form(description=DATE_DESC),
-    to_pot: str = Form(description=TRANSFER_TO_ENUM),
+    direction: str = Form(description="to_savings | to_everyday"),
+    account: str = Form(description=TRANSFER_TO_ENUM),
     amount: str = Form(description=MONEY_DESC),
     note: str = Form("", description="Optional note"),
 ):
+    if direction == "to_everyday":
+        from_pot, to_pot = account, "everyday"
+    else:
+        from_pot, to_pot = "everyday", account
     try:
         with db.session(DB_PATH) as conn:
             db.add_transfer(
@@ -808,12 +1010,13 @@ def transfer_save(
                 to_pot,
                 parse_money(amount),
                 note.strip(),
+                from_pot=from_pot,
             )
         flash(request, "Transfer recorded.", "ok")
         return RedirectResponse("/", status_code=303)
     except ValueError as exc:
         flash(request, str(exc))
-        return RedirectResponse(f"/transfer?to={to_pot}", status_code=303)
+        return RedirectResponse(f"/transfer?to={account}", status_code=303)
 
 
 @app.get(

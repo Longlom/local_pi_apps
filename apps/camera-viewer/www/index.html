@@ -61,6 +61,21 @@
       button.secondary {
         background: #333;
       }
+      .sources {
+        display: flex;
+      }
+      .sources button {
+        border-radius: 0;
+      }
+      .sources button:first-child {
+        border-radius: 10px 0 0 10px;
+      }
+      .sources button:last-child {
+        border-radius: 0 10px 10px 0;
+      }
+      .sources button.active {
+        background: #2b6cff;
+      }
       #note {
         flex: 1;
         font-size: 13px;
@@ -72,29 +87,87 @@
     <video-stream id="player"></video-stream>
     <div class="hud">
       <span id="note">Starting…</span>
+      <div class="sources" id="sources" role="group" aria-label="Camera source"></div>
       <button type="button" id="sound">Unmute</button>
       <button type="button" class="secondary" id="full">Fullscreen</button>
     </div>
 
     <script type="module">
-      import "./video-stream.js";
+      import "./video-stream.js?v=10";
 
-      const streamName =
-        new URLSearchParams(location.search).get("src") || "cam";
+      const FALLBACK_SOURCES = [
+        { id: "cam", label: "IP camera" },
+        { id: "usb", label: "USB camera" },
+      ];
+
+      let sources = FALLBACK_SOURCES;
+      try {
+        const res = await fetch("sources.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) sources = data;
+        }
+      } catch {
+        /* keep the built-in pair */
+      }
+
+      const requested = new URLSearchParams(location.search).get("src");
+      const usbSource = sources.find((s) => s.id === "usb");
+      let streamName =
+        (requested && sources.some((s) => s.id === requested) && requested) ||
+        (usbSource && usbSource.id) ||
+        sources[0].id;
+
       const player = document.getElementById("player");
       const note = document.getElementById("note");
       const sound = document.getElementById("sound");
       const full = document.getElementById("full");
+      const sourceBar = document.getElementById("sources");
 
-      player.mode = "webrtc,mse,hls,mjpeg";
+      // MSE tries to decode the USB stream before a keyframe arrives and then
+      // stalls the picture. WebRTC waits for a decodable frame.
+      player.mode = "webrtc";
       player.media = "video,audio";
+      player._ignoreClose = false;
+      let closeDone = null;
+      const originalOnClose = player.onclose.bind(player);
+      player.onclose = function () {
+        if (this._ignoreClose) {
+          this.wsState = WebSocket.CLOSED;
+          this.ws = null;
+          if (closeDone) {
+            closeDone();
+            closeDone = null;
+          }
+          return false;
+        }
+        return originalOnClose();
+      };
 
       const CHECK_MS = 5 * 60 * 1000;
-      const CONNECT_GRACE_MS = 20000;
-      const wsUrl = new URL(
-        "api/ws?src=" + encodeURIComponent(streamName),
-        location.href
-      );
+      const USB_RETRY_MS = 5000;
+      const CONNECT_GRACE_MS = 45000;
+
+      const currentSource = () =>
+        sources.find((s) => s.id === streamName) || sources[0];
+
+      const shortLabel = (source) => {
+        if (source.id === "usb" || /usb/i.test(source.label)) return "USB";
+        if (source.id === "cam" || /^ip\b/i.test(source.label)) return "IP";
+        return source.label;
+      };
+
+      const wsUrl = () =>
+        new URL("api/ws?src=" + encodeURIComponent(streamName), location.href);
+
+      const paintSources = () => {
+        for (const button of sourceBar.querySelectorAll("button")) {
+          const on = button.dataset.src === streamName;
+          button.classList.toggle("active", on);
+          button.classList.toggle("secondary", !on);
+          button.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+      };
 
       const innerVideo = () => player.querySelector("video");
       let trying = false;
@@ -125,18 +198,61 @@
       const startTrying = () => {
         trying = true;
         player.RECONNECT_TIMEOUT = 15000;
-        player.src = wsUrl;
+        player.src = wsUrl();
         expectLiveUntil = Date.now() + CONNECT_GRACE_MS;
-        note.textContent = "Connecting…";
+        note.textContent = "Connecting to " + currentSource().label + "…";
       };
 
-      const waitFiveMinutes = () => {
+      const retryWait = () => (streamName === "usb" ? USB_RETRY_MS : CHECK_MS);
+
+      const waitAndRetry = () => {
         trying = false;
         stopPlayer();
-        nextCheckAt = Date.now() + CHECK_MS;
+        const wait = retryWait();
+        nextCheckAt = Date.now() + wait;
         note.textContent =
-          "Camera is off. Next check in " + formatWait(CHECK_MS);
+          streamName === "usb"
+            ? "Reconnecting to " + currentSource().label + "…"
+            : currentSource().label + " is off. Next check in " + formatWait(wait);
       };
+
+      let switching = false;
+      const selectSource = async (id) => {
+        if (switching || !sources.some((s) => s.id === id) || id === streamName) return;
+        switching = true;
+        streamName = id;
+        const url = new URL(location.href);
+        url.searchParams.set("src", streamName);
+        history.replaceState(null, "", url);
+        paintSources();
+        const closed = new Promise((resolve) => {
+          closeDone = resolve;
+        });
+        player._ignoreClose = true;
+        stopPlayer();
+        await Promise.race([
+          closed,
+          new Promise((resolve) => setTimeout(resolve, 300)),
+        ]);
+        closeDone = null;
+        player._ignoreClose = false;
+        startTrying();
+        switching = false;
+      };
+
+      if (sources.length > 1) {
+        for (const source of sources) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.src = source.id;
+          button.textContent = shortLabel(source);
+          button.addEventListener("click", () => selectSource(source.id));
+          sourceBar.appendChild(button);
+        }
+        paintSources();
+      } else {
+        sourceBar.hidden = true;
+      }
 
       startTrying();
 
@@ -144,12 +260,12 @@
         if (isLive()) {
           trying = true;
           expectLiveUntil = Date.now() + CONNECT_GRACE_MS;
-          note.textContent = streamName;
+          note.textContent = currentSource().label;
           return;
         }
         if (trying && Date.now() < expectLiveUntil) return;
         if (trying) {
-          waitFiveMinutes();
+          waitAndRetry();
           return;
         }
         if (Date.now() >= nextCheckAt) {
@@ -157,7 +273,11 @@
           return;
         }
         note.textContent =
-          "Camera is off. Next check in " + formatWait(nextCheckAt - Date.now());
+          streamName === "usb"
+            ? "Reconnecting to " + currentSource().label + "…"
+            : currentSource().label +
+              " is off. Next check in " +
+              formatWait(nextCheckAt - Date.now());
       }, 1000);
 
       sound.addEventListener("click", () => {

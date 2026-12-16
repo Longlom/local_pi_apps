@@ -473,6 +473,19 @@ h2 {
   align-items: center;
 }
 
+.batch-rows {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.batch-row {
+  grid-template-columns: 1fr;
+}
+
+.batch-row .row-remove {
+  justify-self: start;
+}
+
 form {
   display: grid;
   gap: var(--space-4);
@@ -699,6 +712,280 @@ a.row:focus-visible {
   justify-content: space-between;
   color: var(--color-grey-500);
   font-size: var(--font-size-xs);
+}
+
+.cashflow-chart {
+  position: relative;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  --cf-tone: var(--color-turq-500);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cashflow-chart.is-down {
+  --cf-tone: var(--color-coral-500);
+}
+
+.cf-quote {
+  display: grid;
+  gap: 2px;
+  padding: 0 var(--space-2) var(--space-3);
+}
+
+.cf-quote-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cf-quote-label,
+.cf-quote-asof {
+  font-family: var(--font-label);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-grey-500);
+}
+
+.cf-quote-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-white);
+}
+
+.cf-quote-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 4px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-300);
+}
+
+.cf-quote-meta [data-cf-change] {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-grey-300);
+}
+
+.cf-quote-meta [data-cf-change].is-up {
+  color: var(--color-turq-500);
+}
+
+.cf-quote-meta [data-cf-change].is-down {
+  color: var(--color-coral-500);
+}
+
+.cf-plot {
+  position: relative;
+}
+
+.cashflow-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.cashflow-chart .cf-grid,
+.cashflow-chart .cf-zero,
+.cashflow-chart .cf-area,
+.cashflow-chart .cf-line,
+.cashflow-chart .cf-y-label,
+.cashflow-chart .cf-crosshair {
+  pointer-events: none;
+}
+
+.cashflow-chart .cf-grid {
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+
+.cashflow-chart .cf-zero {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+}
+
+.cashflow-chart .cf-y-label {
+  fill: var(--color-grey-500);
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.cashflow-chart .cf-area {
+  fill: url(#cf-fill);
+}
+
+.cashflow-chart #cf-fill stop {
+  stop-color: var(--cf-tone);
+}
+
+.cashflow-chart .cf-line {
+  fill: none;
+  stroke: var(--cf-tone);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.cashflow-chart .cf-hair {
+  stroke: var(--color-grey-300);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.cashflow-chart .cf-focus {
+  fill: var(--cf-tone);
+  stroke: var(--color-navy-950);
+  stroke-width: 2.5;
+}
+
+.cf-x-axis {
+  position: relative;
+  height: 1.25rem;
+  margin: 2px 0 0;
+}
+
+.cf-x-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-label);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-grey-500);
+}
+
+.cf-controls {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: 0 var(--space-1);
+}
+
+.cf-slider-wrap {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.cf-slider-label {
+  font-family: var(--font-label);
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--color-grey-500);
+}
+
+.cf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--cf-tone);
+}
+
+.cf-slider:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+  border-radius: var(--radius-full);
+}
+
+.cf-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--hairline);
+  border-radius: var(--radius-full);
+}
+
+.cf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -12px;
+  border: 3px solid var(--color-navy-950);
+  border-radius: var(--radius-full);
+  background: var(--cf-tone);
+  box-shadow: 0 0 0 1px var(--cf-tone);
+}
+
+.cf-slider::-moz-range-track {
+  height: 4px;
+  background: var(--hairline);
+  border-radius: var(--radius-full);
+}
+
+.cf-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-navy-950);
+  border-radius: var(--radius-full);
+  background: var(--cf-tone);
+  box-shadow: 0 0 0 1px var(--cf-tone);
+}
+
+.cf-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cf-step-btn {
+  flex: 0 0 auto;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  font-size: var(--font-size-lg);
+}
+
+.cf-step-btn:active {
+  transform: scale(0.97);
+}
+
+.cf-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.cf-step-status {
+  flex: 1 1 auto;
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-grey-300);
+}
+
+.cf-open {
+  width: 100%;
+  min-height: 48px;
+}
+
+.cf-open.hidden {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .cf-slider::-webkit-slider-thumb {
+    width: 32px;
+    height: 32px;
+    margin-top: -14px;
+  }
+  .cf-slider::-moz-range-thumb {
+    width: 32px;
+    height: 32px;
+  }
 }
 
 /* ---------- Charts ---------- */
@@ -938,6 +1225,16 @@ a.row:focus-visible {
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
   color: var(--color-grey-300);
+}
+
+.pot-flow-items {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.pot-flow-items .row {
+  padding: var(--space-3) var(--space-4);
 }
 
 /* ---------- Headline metric drill-down ---------- */

@@ -299,10 +299,18 @@ export class VideoRTC extends HTMLElement {
 
         this.connectTS = Date.now();
 
-        this.ws = new WebSocket(this.wsURL);
-        this.ws.binaryType = 'arraybuffer';
-        this.ws.addEventListener('open', () => this.onopen());
-        this.ws.addEventListener('close', () => this.onclose());
+        const ws = this.ws = new WebSocket(this.wsURL);
+        ws.binaryType = 'arraybuffer';
+        // Ignore events from a socket we already replaced. Otherwise a late
+        // close from the previous source drops the new connection.
+        ws.addEventListener('open', () => {
+            if (this.ws !== ws) return;
+            this.onopen();
+        });
+        ws.addEventListener('close', () => {
+            if (this.ws !== ws) return;
+            this.onclose();
+        });
 
         return true;
     }
@@ -503,8 +511,16 @@ export class VideoRTC extends HTMLElement {
                     .map(tr => tr.receiver.track);
                 /** @type {HTMLVideoElement} */
                 const video2 = document.createElement('video');
-                video2.addEventListener('loadeddata', () => this.onpcvideo(video2), {once: true});
+                video2.muted = true;
+                video2.playsInline = true;
                 video2.srcObject = new MediaStream(tracks);
+                // A detached stream does not always reach loadeddata unless it is playing.
+                if (video2.readyState >= 2) {
+                    this.onpcvideo(video2);
+                } else {
+                    video2.addEventListener('loadeddata', () => this.onpcvideo(video2), {once: true});
+                    video2.play().catch(() => {});
+                }
             } else if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
                 pc.close(); // stop next events
 

@@ -42,7 +42,7 @@ TAGS = [
     },
     {
         "name": "Transfers",
-        "description": "Move RUB from everyday into a savings account (10%, savings, daughter).",
+        "description": "Move RUB between everyday and a savings account (10%, savings, daughter).",
     },
     {
         "name": "USD purchase",

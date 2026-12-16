@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS corrections (
 CREATE TABLE IF NOT EXISTS transfers (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     occurred_on TEXT NOT NULL,
+    from_pot TEXT NOT NULL DEFAULT 'everyday',
     to_pot TEXT NOT NULL,
     amount_cents INTEGER NOT NULL,
     note TEXT NOT NULL DEFAULT '',
@@ -131,6 +132,13 @@ def connect(db_path: Path) -> sqlite3.Connection:
         WHERE rate_milli = 0 AND usd_cents > 0
         """
     )
+    transfer_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(transfers)").fetchall()
+    }
+    if "from_pot" not in transfer_columns:
+        conn.execute(
+            "ALTER TABLE transfers ADD COLUMN from_pot TEXT NOT NULL DEFAULT 'everyday'"
+        )
     for pot in POTS_ALL:
         conn.execute(
             "INSERT OR IGNORE INTO opening_balances(pot, amount_cents) VALUES(?, 0)",
@@ -186,12 +194,21 @@ def balances(conn: sqlite3.Connection) -> dict[str, int]:
         )
     out["everyday"] -= _sum(
         conn,
-        "SELECT COALESCE(SUM(amount_cents),0) FROM transfers",
+        "SELECT COALESCE(SUM(amount_cents),0) FROM transfers WHERE from_pot='everyday'",
+    )
+    out["everyday"] += _sum(
+        conn,
+        "SELECT COALESCE(SUM(amount_cents),0) FROM transfers WHERE to_pot='everyday'",
     )
     for account in SLEEVE_ACCOUNTS:
         out[account] += _sum(
             conn,
             "SELECT COALESCE(SUM(amount_cents),0) FROM transfers WHERE to_pot=?",
+            (account,),
+        )
+        out[account] -= _sum(
+            conn,
+            "SELECT COALESCE(SUM(amount_cents),0) FROM transfers WHERE from_pot=?",
             (account,),
         )
     for account in SLEEVE_ACCOUNTS:
@@ -297,7 +314,9 @@ def month_summary(conn: sqlite3.Connection, year: int, month: int) -> dict[str, 
     transferred = _sum(
         conn,
         """
-        SELECT COALESCE(SUM(amount_cents),0) FROM transfers
+        SELECT COALESCE(SUM(
+            CASE WHEN from_pot='everyday' THEN amount_cents ELSE -amount_cents END
+        ),0) FROM transfers
         WHERE occurred_on BETWEEN ? AND ?
         """,
         (start, end),
@@ -420,11 +439,13 @@ def month_saved_details(conn: sqlite3.Connection, start: str, end: str) -> list[
                 }
             )
     for row in list_transfers(conn, start, end):
+        leaving_everyday = row["from_pot"] == "everyday"
         out.append(
             {
                 "occurred_on": row["occurred_on"],
-                "amount_cents": int(row["amount_cents"]),
+                "amount_cents": int(row["amount_cents"]) if leaving_everyday else -int(row["amount_cents"]),
                 "kind": "transfer",
+                "from_pot": row["from_pot"],
                 "to_pot": row["to_pot"],
                 "note": row["note"] or "",
             }
@@ -777,21 +798,27 @@ def add_transfer(
     to_pot: str,
     amount_cents: int,
     note: str,
+    from_pot: str = "everyday",
 ) -> int:
-    if to_pot not in SLEEVE_ACCOUNTS:
-        raise ValueError("Choose the 10%, savings, or daughter account")
+    if from_pot == "everyday" and to_pot in SLEEVE_ACCOUNTS:
+        source = "everyday"
+    elif to_pot == "everyday" and from_pot in SLEEVE_ACCOUNTS:
+        source = from_pot
+    else:
+        raise ValueError("Move between Everyday and a savings account")
     if amount_cents <= 0:
         raise ValueError("Amount must be greater than zero")
     bals = balances(conn)
-    if bals["everyday"] < amount_cents:
-        raise ValueError("Not enough money in everyday")
+    if bals[source] < amount_cents:
+        raise ValueError(f"Not enough money in {source.replace('_', ' ')}")
     cur = conn.execute(
         """
-        INSERT INTO transfers(occurred_on, to_pot, amount_cents, note, created_at)
-        VALUES(?,?,?,?,?)
+        INSERT INTO transfers(occurred_on, from_pot, to_pot, amount_cents, note, created_at)
+        VALUES(?,?,?,?,?,?)
         """,
         (
             occurred_on,
+            from_pot,
             to_pot,
             amount_cents,
             note,

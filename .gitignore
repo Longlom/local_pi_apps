@@ -1,4 +1,5 @@
 apps/camera-viewer/config.env
+apps/camera-viewer/disabled
 apps/camera-viewer/go2rtc.yaml
 apps/camera-viewer/bin/
 apps/camera-viewer/go2rtc.pid

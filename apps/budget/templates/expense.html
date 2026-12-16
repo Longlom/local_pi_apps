@@ -2,44 +2,76 @@
 {% block title %}{% if entry %}Edit expense{% else %}Add expense{% endif %}{% endblock %}
 {% block body %}
 <h1>{% if entry %}Edit expense{% else %}Add expense{% endif %}</h1>
+{% if not entry %}
+<p class="muted">Add one spend or several. Blank rows are skipped. All rows save together.</p>
+<p><a href="/expense/import">Import expenses from a bank screenshot →</a></p>
+{% endif %}
 <form method="post" action="{% if entry %}/expense/{{ entry.id }}{% else %}/expense{% endif %}" id="expense-form">
+  {% if entry %}
   <label>Date
-    <input type="date" name="occurred_on" value="{{ entry.occurred_on if entry else today }}" required />
+    <input type="date" name="occurred_on" value="{{ entry.occurred_on }}" required />
   </label>
   <label>From
     <select name="pot" id="pot">
-      {% for value, label in [
-        ("everyday", "Everyday"),
-        ("savings", "Savings bank"),
-        ("savings_usd", "Savings USD"),
-        ("daughter", "Daughter"),
-        ("daughter_usd", "Daughter USD"),
-        ("usd", "USD cash"),
-        ("ten", "10% (think twice)"),
-        ("ten_usd", "10% USD (think twice)")
-      ] %}
-      <option value="{{ value }}" {% if entry and entry.pot == value %}selected{% endif %}>{{ label }}</option>
+      {% for value, label in pots %}
+      <option value="{{ value }}" {% if entry.pot == value %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </label>
   <label>Amount
     <input type="text" inputmode="decimal" name="amount" required placeholder="0.00"
-           value="{{ field(entry.amount_cents) if entry else '' }}" />
+           value="{{ field(entry.amount_cents) }}" />
   </label>
   <label>Category
     <select name="category" required>
       {% for slug, label in categories.items() %}
-      <option value="{{ slug }}" {% if entry and entry.category == slug %}selected{% endif %}>{{ label }}</option>
+      <option value="{{ slug }}" {% if entry.category == slug %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </label>
   <label>Note
-    <input type="text" name="note" maxlength="200" value="{{ entry.note if entry else '' }}" />
+    <input type="text" name="note" maxlength="200" value="{{ entry.note }}" />
   </label>
   <label class="check hidden" id="ten-confirm">
     <input type="checkbox" name="confirm_ten" value="1" />
     I thought this through — spend from the 10% pot
   </label>
+  {% else %}
+  <div id="expense-rows" class="batch-rows">
+    <fieldset class="batch-row">
+      <legend>Expense 1</legend>
+      <label>Date
+        <input type="date" name="occurred_on" value="{{ today }}" required />
+      </label>
+      <label>From
+        <select name="pot" class="pot">
+          {% for value, label in pots %}
+          <option value="{{ value }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Amount
+        <input type="text" inputmode="decimal" name="amount" class="amount" placeholder="0.00" />
+      </label>
+      <label>Category
+        <select name="category" required>
+          {% for slug, label in categories.items() %}
+          <option value="{{ slug }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Note
+        <input type="text" name="note" maxlength="200" />
+      </label>
+      <button type="button" class="btn secondary row-remove hidden">Remove</button>
+    </fieldset>
+  </div>
+  <button type="button" class="btn secondary" id="add-expense-row">Add another</button>
+  <label class="check hidden" id="ten-confirm">
+    <input type="checkbox" name="confirm_ten" value="1" />
+    I thought this through — spend from the 10% pot
+  </label>
+  {% endif %}
   <div class="form-actions">
     <button type="submit" class="btn">{% if entry %}Save changes{% else %}Save expense{% endif %}</button>
     {% if entry %}
@@ -53,14 +85,60 @@
       onsubmit="return confirm('Delete this expense? The amount returns to the pot.');"></form>
 {% endif %}
 <script>
-  const pot = document.getElementById("pot");
   const box = document.getElementById("ten-confirm");
-  const original = "{{ entry.pot if entry else '' }}";
+  {% if entry %}
+  const pot = document.getElementById("pot");
+  const original = "{{ entry.pot }}";
   function toggle() {
     const needsConfirm = ["ten", "ten_usd"].includes(pot.value) && pot.value !== original;
     box.classList.toggle("hidden", !needsConfirm);
   }
   pot.addEventListener("change", toggle);
   toggle();
+  {% else %}
+  const rows = document.getElementById("expense-rows");
+  const addButton = document.getElementById("add-expense-row");
+
+  function toggleConfirm() {
+    const needs = [...rows.querySelectorAll(".pot")].some((select) => ["ten", "ten_usd"].includes(select.value));
+    box.classList.toggle("hidden", !needs);
+  }
+
+  function renumber() {
+    const items = [...rows.querySelectorAll(".batch-row")];
+    items.forEach((row, index) => {
+      row.querySelector("legend").textContent = "Expense " + (index + 1);
+      row.querySelector(".row-remove").classList.toggle("hidden", items.length === 1);
+    });
+  }
+
+  function bind(row) {
+    row.querySelector(".pot").addEventListener("change", toggleConfirm);
+    row.querySelector(".row-remove").addEventListener("click", () => {
+      if (rows.querySelectorAll(".batch-row").length === 1) return;
+      row.remove();
+      renumber();
+      toggleConfirm();
+    });
+  }
+
+  addButton.addEventListener("click", () => {
+    const source = rows.querySelector(".batch-row:last-child");
+    const copy = source.cloneNode(true);
+    copy.querySelector("[name=occurred_on]").value = source.querySelector("[name=occurred_on]").value;
+    copy.querySelector("[name=pot]").value = source.querySelector("[name=pot]").value;
+    copy.querySelector("[name=category]").value = source.querySelector("[name=category]").value;
+    copy.querySelector("[name=amount]").value = "";
+    copy.querySelector("[name=note]").value = "";
+    rows.appendChild(copy);
+    bind(copy);
+    renumber();
+    copy.querySelector(".amount").focus();
+  });
+
+  bind(rows.querySelector(".batch-row"));
+  renumber();
+  toggleConfirm();
+  {% endif %}
 </script>
 {% endblock %}
