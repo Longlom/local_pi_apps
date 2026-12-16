@@ -24,3 +24,7 @@ IMAGES_DIR = DATA_DIR / "images"
 GROUP_URL = os.environ.get("GROUP_URL", "https://vk.ru/beingadik")
 OWNER_ID = int(os.environ.get("OWNER_ID", "-192514672"))
 CHROMIUM = os.environ.get("CHROMIUM", "/usr/bin/chromium")
+USER_AGENT = os.environ.get(
+    "USER_AGENT",
+    "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+)

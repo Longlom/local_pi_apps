@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import sys
 import time
 from dataclasses import dataclass
@@ -27,6 +28,42 @@ class NoWallData(Exception):
     pass
 
 
+class VkError(Exception):
+    """VK answered wall.get with an error object; .args[0] is the stored code."""
+
+
+_URL_QUERY_RE = re.compile(r"(https?://[^\s?#]+)[?#]\S*")
+
+
+def scrub(text: str) -> str:
+    """Drop query strings / fragments from any URL in a message (tokens live there)."""
+    return _URL_QUERY_RE.sub(r"\1", text)
+
+
+def vk_error_code(data) -> Optional[str]:
+    if isinstance(data, dict) and "error" in data:
+        err = data["error"]
+        code = err.get("error_code") if isinstance(err, dict) else None
+        return "captcha" if code == 14 else "vk_error"
+    return None
+
+
+def classify_exception(e: BaseException) -> str:
+    if isinstance(e, (TimeoutError, ConnectionError)) or type(e).__name__ == "TimeoutError":
+        return "network"
+    if "net::ERR_" in str(e):
+        return "network"
+    return "internal"
+
+
+class Incomplete(Exception):
+    pass
+
+
+def _log_error(what: str, e: BaseException) -> None:
+    print("%s: %s: %s" % (what, type(e).__name__, scrub(str(e))[:300]), file=sys.stderr, flush=True)
+
+
 @dataclass
 class RunResult:
     ok: bool
@@ -44,25 +81,39 @@ def run_once(conn, fetcher_factory: Callable[[], ContextManager], now: Callable[
         last_id = db.max_post_id(conn)
         all_items: list = []
         last_page: list = []
+        exhausted = True
         with fetcher_factory() as fetcher:
             for page in fetcher.pages():
                 pages += 1
                 all_items.extend(page)
                 last_page = page
                 if not paging.should_load_more(page, last_id, pages, MAX_PAGES):
+                    exhausted = False
                     break
+        gap = False
+        if (last_id is not None and exhausted
+                and paging.should_load_more(last_page, last_id, 0, MAX_PAGES)):
+            # paging ended early: saving now would move max_post_id past a hole
+            if db.recent_errors(conn, run_id, 2) == ["incomplete", "incomplete"]:
+                gap = True
+            else:
+                raise Incomplete()
         known = {it["id"] for it in all_items if db.has_post(conn, it["id"])}
         posts_new = 0
-        for item in paging.posts_to_save(all_items, last_id, known):
+        to_save = paging.posts_to_save(all_items, last_id, known)
+        for item in sorted(to_save, key=lambda it: it["id"]):  # oldest first: partial commit = prefix
             if db.upsert_post(conn, parse_post(item), now()):
                 posts_new += 1
         images_new = 0
         for row in db.pending_images(conn, now()):
-            rel = "%d/%d.jpg" % (row["post_id"], row["position"])
-            if download(row["vk_url"], images_dir / rel):
-                db.mark_image_downloaded(conn, row["id"], rel, now())
-                images_new += 1
-        error = None
+            try:
+                rel = "%d/%d.jpg" % (row["post_id"], row["position"])
+                if download(row["vk_url"], images_dir / rel):
+                    db.mark_image_downloaded(conn, row["id"], rel, now())
+                    images_new += 1
+            except Exception as e:  # noqa: BLE001
+                _log_error("image download", e)
+        error = "gap_possible" if gap else None
         if pages >= MAX_PAGES and paging.should_load_more(last_page, last_id, 0, MAX_PAGES):
             error = "gap_possible"
         result = RunResult(True, pages, posts_new, images_new, error)
@@ -70,9 +121,13 @@ def run_once(conn, fetcher_factory: Callable[[], ContextManager], now: Callable[
         result = RunResult(False, pages, 0, 0, "login_expired")
     except NoWallData:
         result = RunResult(False, pages, 0, 0, "no_wall_data")
+    except VkError as e:
+        result = RunResult(False, pages, 0, 0, str(e.args[0]))
+    except Incomplete:
+        result = RunResult(False, pages, 0, 0, "incomplete")
     except Exception as e:  # noqa: BLE001
-        print("collector error: %s" % type(e).__name__, file=sys.stderr)
-        result = RunResult(False, pages, 0, 0, "network")
+        _log_error("collector error", e)
+        result = RunResult(False, pages, 0, 0, classify_exception(e))
     db.finish_run(conn, run_id, now(), result.ok, result.pages, result.posts_new,
                   result.images_new, result.error)
     return result
@@ -127,6 +182,7 @@ class PlaywrightFetcher:
         self._ctx = None
         self._page = None
         self._captured: list = []
+        self._error: Optional[str] = None
 
     def __enter__(self):
         from playwright.sync_api import sync_playwright  # lazy: tests need no browser
@@ -134,7 +190,8 @@ class PlaywrightFetcher:
         try:
             self._ctx = self._pw.chromium.launch_persistent_context(
                 str(config.PROFILE_DIR), executable_path=config.CHROMIUM, headless=True,
-                args=["--no-first-run"], viewport={"width": 1280, "height": 900})
+                args=["--no-first-run"], viewport={"width": 1280, "height": 900},
+                user_agent=config.USER_AGENT)
             self._page = self._ctx.pages[0] if self._ctx.pages else self._ctx.new_page()
             self._page.on("response", self._on_response)
         except BaseException:
@@ -156,6 +213,10 @@ class PlaywrightFetcher:
             return
         try:
             data = resp.json()
+            err = vk_error_code(data)
+            if err:
+                self._error = err
+                return
             items = data["response"]["items"]
             if items and all(it.get("owner_id") == config.OWNER_ID for it in items):
                 self._captured.append(items)
@@ -171,6 +232,8 @@ class PlaywrightFetcher:
             pass
         if "login" in page.url.split("?")[0] or page.query_selector("input[type=password]"):
             raise LoginExpired()
+        if self._error and not self._captured:
+            raise VkError(self._error)
         if self._captured:
             first = self._captured[0]
         else:
@@ -185,8 +248,10 @@ class PlaywrightFetcher:
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             time.sleep(random.uniform(3, 6))
             deadline = time.time() + 10
-            while len(self._captured) <= seen and time.time() < deadline:
+            while len(self._captured) <= seen and not self._error and time.time() < deadline:
                 page.wait_for_timeout(500)
+            if self._error:
+                raise VkError(self._error)
             if len(self._captured) <= seen:
                 return
             yield self._captured[seen]

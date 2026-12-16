@@ -147,6 +147,12 @@ def finish_run(conn: sqlite3.Connection, run_id: int, now: int, ok: bool, pages:
     )
 
 
+def recent_errors(conn: sqlite3.Connection, before_run_id: int, n: int) -> list:
+    rows = conn.execute("SELECT error FROM runs WHERE id<? ORDER BY id DESC LIMIT ?",
+                        (before_run_id, n)).fetchall()
+    return [r["error"] for r in rows]
+
+
 def last_run(conn: sqlite3.Connection) -> sqlite3.Row | None:
     return conn.execute("SELECT * FROM runs ORDER BY id DESC LIMIT 1").fetchone()
 

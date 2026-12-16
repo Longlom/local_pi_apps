@@ -5,11 +5,12 @@ import json
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from contextlib import contextmanager
 from pathlib import Path
 
 import db
-from collector import LoginExpired, run_once
+from collector import LoginExpired, VkError, run_once, vk_error_code, scrub
 from extract import parse_post
 from images import download_image
 from lock import ProfileBusy, lock_holder, profile_lock
@@ -120,6 +121,84 @@ class CollectorTests(Base):
             "SELECT COUNT(*) FROM images WHERE local_path IS NULL").fetchone()[0], 0)
         lp = self.conn.execute("SELECT local_path FROM images LIMIT 1").fetchone()[0]
         self.assertRegex(lp, r"^\d+/\d+\.jpg$")
+
+    def test_incomplete_paging_saves_nothing(self):
+        oldest = min((i for i in self.page2 if not i.get("is_pinned")), key=lambda i: i["id"])
+        self.seed([oldest])
+        before = self.count()
+        r = self.run_it(FakeFetcher([self.page1]))
+        self.assertFalse(r.ok)
+        self.assertEqual(r.error, "incomplete")
+        self.assertEqual(self.count(), before)
+        run = db.last_run(self.conn)
+        self.assertEqual((run["ok"], run["error"]), (0, "incomplete"))
+
+    def test_third_incomplete_saves_with_gap_warning(self):
+        oldest = min((i for i in self.page2 if not i.get("is_pinned")), key=lambda i: i["id"])
+        self.seed([oldest])
+        for _ in range(2):
+            self.assertEqual(self.run_it(FakeFetcher([self.page1])).error, "incomplete")
+        self.assertEqual(self.count(), 1)
+        r = self.run_it(FakeFetcher([self.page1]))
+        self.assertTrue(r.ok)
+        self.assertEqual(r.error, "gap_possible")
+        self.assertGreater(self.count(), 1)
+        run = db.last_run(self.conn)
+        self.assertEqual((run["ok"], run["error"]), (1, "gap_possible"))
+
+    def test_vk_error_response_recorded(self):
+        self.assertEqual(vk_error_code({"error": {"error_code": 14}}), "captcha")
+        self.assertEqual(vk_error_code({"error": {"error_code": 5}}), "vk_error")
+        self.assertEqual(vk_error_code({"error": "x"}), "vk_error")
+        self.assertIsNone(vk_error_code({"response": {"items": []}}))
+        self.assertIsNone(vk_error_code([]))
+        self.seed([self.page1[-1]])
+        before = self.count()
+        r = self.run_it(FakeFetcher(exc=VkError("captcha")))
+        self.assertEqual((r.ok, r.error), (False, "captcha"))
+        self.assertEqual(self.count(), before)
+
+    def test_posts_saved_oldest_first_on_failure(self):
+        ids = sorted(i["id"] for i in self.page1 if not i.get("is_pinned"))
+        newest = ids[-1]
+        self.seed([i for i in self.page1 if i["id"] == ids[0] and not i.get("is_pinned")])
+        real = parse_post
+
+        def flaky(item):
+            if item["id"] == newest:
+                raise RuntimeError("boom")
+            return real(item)
+
+        with mock.patch("collector.parse_post", flaky):
+            r = self.run_it(FakeFetcher([self.page1]))
+        self.assertFalse(r.ok)
+        self.assertEqual(r.error, "internal")
+        self.assertGreater(self.count(), 1)
+        self.assertLess(db.max_post_id(self.conn), newest)
+
+    def test_download_exception_keeps_run_ok(self):
+        def bad(url, dest):
+            raise RuntimeError("disk")
+        r = self.run_it(FakeFetcher([self.page1]), dl=bad)
+        self.assertTrue(r.ok)
+        self.assertEqual(r.posts_new, len(self.page1))
+        self.assertEqual(r.images_new, 0)
+        self.assertEqual(db.last_run(self.conn)["ok"], 1)
+
+    def test_unexpected_error_codes(self):
+        self.assertEqual(self.run_it(FakeFetcher(exc=ValueError("x"))).error, "internal")
+        self.assertEqual(self.run_it(FakeFetcher(exc=TimeoutError("t"))).error, "network")
+        self.assertEqual(self.run_it(FakeFetcher(exc=RuntimeError("net::ERR_CONNECTION_RESET"))).error, "network")
+
+    def test_error_log_scrubs_url_query(self):
+        import io
+        from contextlib import redirect_stderr
+        buf = io.StringIO()
+        with redirect_stderr(buf):
+            self.run_it(FakeFetcher(exc=ValueError("bad https://vk.ru/x?access_token=SECRET&a=1 end")))
+        self.assertIn("ValueError", buf.getvalue())
+        self.assertNotIn("SECRET", buf.getvalue())
+        self.assertEqual(scrub("go https://a.b/c?x=1#f ok"), "go https://a.b/c ok")
 
 
 class LockTests(unittest.TestCase):
