@@ -1,0 +1,222 @@
+"""Collector run: capture VK wall.get pages in a logged-in browser and store posts."""
+from __future__ import annotations
+
+import json
+import random
+import sys
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, ContextManager, Iterator, Optional
+
+import config
+import db
+import paging
+from extract import parse_post
+from images import download_image
+from lock import ProfileBusy, profile_lock
+
+MAX_PAGES = 20
+
+
+class LoginExpired(Exception):
+    pass
+
+
+class NoWallData(Exception):
+    pass
+
+
+@dataclass
+class RunResult:
+    ok: bool
+    pages: int
+    posts_new: int
+    images_new: int
+    error: Optional[str]
+
+
+def run_once(conn, fetcher_factory: Callable[[], ContextManager], now: Callable[[], int],
+             download: Callable[[str, Path], bool], images_dir: Path) -> RunResult:
+    run_id = db.start_run(conn, now())
+    pages = 0
+    try:
+        last_id = db.max_post_id(conn)
+        all_items: list = []
+        last_page: list = []
+        with fetcher_factory() as fetcher:
+            for page in fetcher.pages():
+                pages += 1
+                all_items.extend(page)
+                last_page = page
+                if not paging.should_load_more(page, last_id, pages, MAX_PAGES):
+                    break
+        known = {it["id"] for it in all_items if db.has_post(conn, it["id"])}
+        posts_new = 0
+        for item in paging.posts_to_save(all_items, last_id, known):
+            if db.upsert_post(conn, parse_post(item), now()):
+                posts_new += 1
+        images_new = 0
+        for row in db.pending_images(conn, now()):
+            rel = "%d/%d.jpg" % (row["post_id"], row["position"])
+            if download(row["vk_url"], images_dir / rel):
+                db.mark_image_downloaded(conn, row["id"], rel, now())
+                images_new += 1
+        error = None
+        if pages >= MAX_PAGES and paging.should_load_more(last_page, last_id, 0, MAX_PAGES):
+            error = "gap_possible"
+        result = RunResult(True, pages, posts_new, images_new, error)
+    except LoginExpired:
+        result = RunResult(False, pages, 0, 0, "login_expired")
+    except NoWallData:
+        result = RunResult(False, pages, 0, 0, "no_wall_data")
+    except Exception as e:  # noqa: BLE001
+        print("collector error: %s" % type(e).__name__, file=sys.stderr)
+        result = RunResult(False, pages, 0, 0, "network")
+    db.finish_run(conn, run_id, now(), result.ok, result.pages, result.posts_new,
+                  result.images_new, result.error)
+    return result
+
+
+def _balanced_object(text: str, start: int) -> Optional[str]:
+    depth = 0
+    in_str = False
+    esc = False
+    for i in range(start, len(text)):
+        c = text[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                in_str = False
+        elif c == '"':
+            in_str = True
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i + 1]
+    return None
+
+
+def parse_inline_wall(html: str) -> Optional[dict]:
+    idx = html.find('"wall.get"')
+    while idx != -1:
+        r = html.find('"response":', idx)
+        if r == -1:
+            return None
+        brace = html.find("{", r)
+        obj = _balanced_object(html, brace) if brace != -1 else None
+        if obj:
+            try:
+                data = json.loads(obj)
+                if isinstance(data, dict) and isinstance(data.get("items"), list):
+                    return data
+            except ValueError:
+                pass
+        idx = html.find('"wall.get"', idx + 1)
+    return None
+
+
+class PlaywrightFetcher:
+    def __init__(self) -> None:
+        self._pw = None
+        self._ctx = None
+        self._page = None
+        self._captured: list = []
+
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright  # lazy: tests need no browser
+        self._pw = sync_playwright().start()
+        try:
+            self._ctx = self._pw.chromium.launch_persistent_context(
+                str(config.PROFILE_DIR), executable_path=config.CHROMIUM, headless=True,
+                args=["--no-first-run"], viewport={"width": 1280, "height": 900})
+            self._page = self._ctx.pages[0] if self._ctx.pages else self._ctx.new_page()
+            self._page.on("response", self._on_response)
+        except BaseException:
+            self.__exit__(None, None, None)
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            if self._ctx:
+                self._ctx.close()
+        finally:
+            if self._pw:
+                self._pw.stop()
+        return False
+
+    def _on_response(self, resp) -> None:
+        if "/method/wall.get" not in resp.url:
+            return
+        try:
+            data = resp.json()
+            items = data["response"]["items"]
+            if items and all(it.get("owner_id") == config.OWNER_ID for it in items):
+                self._captured.append(items)
+        except Exception:  # noqa: BLE001
+            pass
+
+    def pages(self) -> Iterator[list]:
+        page = self._page
+        page.goto(config.GROUP_URL, wait_until="domcontentloaded")
+        try:
+            page.wait_for_load_state("networkidle", timeout=20000)
+        except Exception:  # noqa: BLE001
+            pass
+        if "login" in page.url.split("?")[0] or page.query_selector("input[type=password]"):
+            raise LoginExpired()
+        if self._captured:
+            first = self._captured[0]
+        else:
+            inline = parse_inline_wall(page.content())
+            if not inline or not inline.get("items"):
+                raise NoWallData()
+            first = inline["items"]
+            self._captured.append(first)
+        yield first
+        seen = 1
+        while True:
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            time.sleep(random.uniform(3, 6))
+            deadline = time.time() + 10
+            while len(self._captured) <= seen and time.time() < deadline:
+                page.wait_for_timeout(500)
+            if len(self._captured) <= seen:
+                return
+            yield self._captured[seen]
+            seen += 1
+
+
+def main() -> int:
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    conn = db.connect(config.DB_PATH)
+    try:
+        try:
+            with profile_lock(config.LOCK_PATH, "collector"):
+                result = run_once(conn, PlaywrightFetcher, lambda: int(time.time()),
+                                  download_image, config.IMAGES_DIR)
+        except ProfileBusy:
+            t = int(time.time())
+            rid = db.start_run(conn, t)
+            db.finish_run(conn, rid, t, False, 0, 0, 0, "busy")
+            result = RunResult(False, 0, 0, 0, "busy")
+    finally:
+        conn.close()
+    if result.ok:
+        line = "run ok pages=%d new=%d images=%d" % (result.pages, result.posts_new, result.images_new)
+        if result.error:
+            line += " warning=%s" % result.error
+    else:
+        line = "run failed error=%s" % result.error
+    print(line, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
