@@ -22,7 +22,7 @@
 </header>
 
 {% if login_error %}
-<div class="banner red">VK login expired. From SSH run: /opt/rasp/apps/avn-updates/login.sh — then log in over VNC at 192.168.3.42:5900</div>
+<div class="banner red">VK login expired. From SSH run: /home/longlom/rasp/apps/avn-updates/login.sh — then log in over VNC at 192.168.3.42:5900</div>
 {% endif %}
 {% if holder == "collector" %}<div class="banner yellow">Collect is running</div>
 {% elif holder %}<div class="banner yellow">Login window open</div>{% endif %}

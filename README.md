@@ -162,7 +162,7 @@ sudo ./install.sh
 
 Data lives in `apps/avn-updates/data/`: `avn.sqlite`, `images/`, and `profile/` (the logged-in browser profile).
 
-Re-login (when the page shows the login banner): over SSH as `longlom`, run `/opt/rasp/apps/avn-updates/login.sh`. A browser window opens on the Pi desktop; connect with VNC to `192.168.3.42:5900`, log in to VK, then close the window.
+Re-login (when the page shows the login banner): over SSH as `longlom`, run `/home/longlom/rasp/apps/avn-updates/login.sh`. A browser window opens on the Pi desktop; connect with VNC to `192.168.3.42:5900`, log in to VK, then close the window.
 
 Logs:
 
@@ -175,6 +175,6 @@ Redeploy after local edits:
 
 ```bash
 rsync -az --exclude .venv/ --exclude data/ --exclude config.env \
-  apps/avn-updates/ longlom@192.168.3.42:/opt/rasp/apps/avn-updates/
+  apps/avn-updates/ longlom@192.168.3.42:/home/longlom/rasp/apps/avn-updates/
 ssh longlom@192.168.3.42 'sudo systemctl restart avn-updates-web'
 ```
