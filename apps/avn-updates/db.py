@@ -86,6 +86,38 @@ def has_post(conn: sqlite3.Connection, post_id: int) -> bool:
     return conn.execute("SELECT 1 FROM posts WHERE post_id=?", (post_id,)).fetchone() is not None
 
 
+def next_manual_id(conn: sqlite3.Connection) -> int:
+    row = conn.execute("SELECT MIN(post_id) FROM posts").fetchone()
+    return min(0, row[0] if row[0] is not None else 0) - 1
+
+
+def insert_manual_post(conn: sqlite3.Connection, text: str, links: list[str],
+                       images: list[tuple[str, int | None, int | None]], now: int) -> int:
+    """Store a hand-written post (negative id) in one transaction; returns its id.
+    images are (local_path relative to the images dir, width, height)."""
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        post_id = next_manual_id(conn)
+        conn.execute(
+            "INSERT INTO posts (post_id, owner_id, date, text, vk_url, first_seen, last_seen,"
+            " raw_json, source) VALUES (?,?,?,?,?,?,?,?,?)",
+            (post_id, 0, now, text, "", now, now, "", "manual"))
+        for i, (path, w, h) in enumerate(images):
+            conn.execute(
+                "INSERT INTO images (post_id, position, vk_url, width, height, kind,"
+                " local_path, downloaded_at) VALUES (?,?,?,?,?,?,?,?)",
+                (post_id, i, "", w, h, "upload", path, now))
+        for url in links:
+            conn.execute(
+                "INSERT OR IGNORE INTO links (post_id, url, source, title) VALUES (?,?,?,?)",
+                (post_id, url, "manual", ""))
+        conn.execute("COMMIT")
+    except BaseException:
+        conn.execute("ROLLBACK")
+        raise
+    return post_id
+
+
 def upsert_post(conn: sqlite3.Connection, p: ParsedPost, now: int, source: str = "wall") -> bool:
     """Insert or refresh a post; status, note and source are never touched on update.
     True if new."""
@@ -174,7 +206,7 @@ def last_ok_run(conn: sqlite3.Connection) -> sqlite3.Row | None:
 
 def list_posts(conn: sqlite3.Connection, q: str = "", status: str = "new",
                limit: int | None = None) -> list[dict]:
-    sql = ("SELECT post_id, owner_id, date, text, vk_url, likes, views, reposts, comments,"
+    sql = ("SELECT post_id, owner_id, date, text, vk_url, source, likes, views, reposts, comments,"
            " is_repost, is_pinned, status, note, first_seen, last_seen FROM posts")
     args: list = []
     if status != "all":

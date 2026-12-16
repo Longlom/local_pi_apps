@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Callable, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, Form, Request
+from typing import List
+
+from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -21,7 +23,7 @@ import config
 import addpost
 import db
 import games
-from extract import trim_url
+from extract import extract_links, trim_url
 from lock import lock_holder
 
 APP_DIR = Path(__file__).resolve().parent
@@ -219,6 +221,53 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
         except (subprocess.TimeoutExpired, OSError):
             return added_redirect("link_error")
         return added_redirect(LINK_RESULTS.get(proc.returncode, "link_error"), post_id)
+
+    def save_manual(text: str, links_field: str, uploads: List[UploadFile]) -> str:
+        text = text.strip()
+        uploads = [u for u in uploads if u.filename]
+        if len(uploads) > addpost.MAX_IMAGES:
+            return "manual_bad"
+        blobs = []
+        for u in uploads:
+            data = u.file.read()
+            ext = addpost.image_ext(data)
+            if (len(data) > addpost.MAX_IMAGE_BYTES or ext is None
+                    or not u.filename.lower().endswith(addpost.IMAGE_NAME_EXTS)):
+                return "manual_bad"
+            blobs.append((data, ext))
+        if not text and not blobs:
+            return "manual_bad"
+        urls: list = []
+        for cand in [ln.strip() for ln in links_field.splitlines()] + \
+                [l.url for l in extract_links(text)]:
+            if http_url(cand) and cand not in urls:
+                urls.append(cand)
+        manual_dir = images_dir / "manual"
+        written: list = []
+        conn = db.connect(db_path)
+        try:
+            post_id = db.next_manual_id(conn)
+            images = []
+            try:
+                manual_dir.mkdir(parents=True, exist_ok=True)
+                for i, (data, ext) in enumerate(blobs):
+                    dest = manual_dir / ("%d_%d.%s" % (-post_id, i, ext))
+                    dest.write_bytes(data)
+                    written.append(dest)
+                    images.append(("manual/" + dest.name, None, None))
+                db.insert_manual_post(conn, text, urls, images, int(now()))
+            except Exception:
+                for f in written:
+                    f.unlink(missing_ok=True)
+                raise
+        finally:
+            conn.close()
+        return "manual_added"
+
+    @app.post("/add/manual")
+    def add_manual(text: str = Form(""), links: str = Form(""),
+                   images: List[UploadFile] = File(default=[])):
+        return added_redirect(save_manual(text, links, images))
 
     @app.post("/collect")
     def collect():

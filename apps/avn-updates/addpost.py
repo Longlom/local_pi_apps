@@ -41,3 +41,19 @@ def parse_post_link(url: str) -> Optional[int]:
         if pid is not None:
             return pid
     return None
+
+
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
+MAX_IMAGES = 10
+IMAGE_NAME_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def image_ext(data: bytes) -> Optional[str]:
+    """jpg|png|webp from magic bytes, or None."""
+    if data[:3] == b"\xff\xd8\xff":
+        return "jpg"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    return None

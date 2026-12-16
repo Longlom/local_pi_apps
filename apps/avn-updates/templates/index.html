@@ -4,6 +4,7 @@
       <span class="date">{{ p.date | fmt_ts }}</span>
       <span>♥ {{ p.likes }}</span>
       <span>👁 {{ p.views }}</span>
+      {% if p.source == 'manual' %}<span class="badge">manual</span>{% endif %}
       {% if p.vk_url is http_url %}<a href="{{ p.vk_url }}" target="_blank" rel="noopener">open on VK ↗</a>{% endif %}
     </div>
     <form method="post" action="/posts/{{ p.post_id }}/status" class="status-form">
@@ -84,6 +85,13 @@
     </form>
   </section>
   <section class="addpost-write">
+    <h3>Write post</h3>
+    <form method="post" action="/add/manual" enctype="multipart/form-data">
+      <textarea name="text" rows="4" placeholder="Post text"></textarea>
+      <textarea name="links" rows="2" placeholder="Links, one per line (optional)"></textarea>
+      <input type="file" name="images" multiple accept="image/jpeg,image/png,image/webp">
+      <button type="submit">Save post</button>
+    </form>
   </section>
 </details>
 

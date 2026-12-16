@@ -303,3 +303,105 @@ class AddLinkTests(unittest.TestCase):
         html = self.client.get("/").text
         self.assertIn('class="addpost"', html)
         self.assertIn('action="/add/link"', html)
+
+
+import base64 as _b64
+
+PNG = _b64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
+
+
+class ManualPostTest(unittest.TestCase):
+    setUp = AppTest.setUp
+
+    def _post(self, data=None, files=None):
+        r = self.client.post("/add/manual", data=data or {}, files=files or [],
+                             follow_redirects=False)
+        self.assertEqual(r.status_code, 303)
+        return r.headers["location"]
+
+    def _manual_count(self):
+        return self.conn.execute("SELECT COUNT(*) FROM posts WHERE source='manual'").fetchone()[0]
+
+    def test_manual_text_or_image_required(self):
+        self.assertIn("added=manual_bad", self._post({"text": "  ", "links": ""}))
+        self.assertEqual(self._manual_count(), 0)
+
+    def test_manual_text_only(self):
+        loc = self._post({"text": "hello world", "links": ""})
+        self.assertIn("added=manual_added", loc)
+        self.assertEqual(self._manual_count(), 1)
+        html = self.client.get("/?added=manual_added").text
+        self.assertIn("hello world", html)
+        self.assertIn("Post added.", html)
+
+    def test_manual_image_saved_and_served(self):
+        loc = self._post({"text": ""}, [("images", ("a.png", PNG, "image/png"))])
+        self.assertIn("added=manual_added", loc)
+        row = self.conn.execute("SELECT * FROM images").fetchall()
+        row = [r for r in row if r["kind"] == "upload"][0]
+        self.assertTrue(row["local_path"].startswith("manual/"))
+        self.assertTrue((self.data / "images" / row["local_path"]).is_file())
+        html = self.client.get("/").text
+        self.assertIn("/images/" + row["local_path"], html)
+        self.assertEqual(self.client.get("/images/" + row["local_path"]).status_code, 200)
+
+    def test_manual_rejects_fake_image(self):
+        loc = self._post({"text": "x"}, [("images", ("a.jpg", b"definitely not a jpeg", "image/jpeg"))])
+        self.assertIn("added=manual_bad", loc)
+        self.assertEqual(self._manual_count(), 0)
+        self.assertEqual(list((self.data / "images" / "manual").glob("*")) if (self.data / "images" / "manual").exists() else [], [])
+
+    def test_manual_rejects_bad_extension(self):
+        loc = self._post({"text": "x"}, [("images", ("a.gif", PNG, "image/gif"))])
+        self.assertIn("added=manual_bad", loc)
+        self.assertEqual(self._manual_count(), 0)
+
+    def test_image_too_large(self):
+        big = PNG + b"\0" * (10 * 1024 * 1024)
+        loc = self._post({"text": "x"}, [("images", ("a.png", big, "image/png"))])
+        self.assertIn("added=manual_bad", loc)
+        self.assertEqual(self._manual_count(), 0)
+
+    def test_too_many_images(self):
+        files = [("images", ("a%d.png" % i, PNG, "image/png")) for i in range(11)]
+        self.assertIn("added=manual_bad", self._post({"text": "x"}, files))
+        self.assertEqual(self._manual_count(), 0)
+
+    def test_manual_links_http_only(self):
+        self._post({"text": "see https://t.example/x", "links":
+                    "https://a.example/1\njavascript:alert(1)\nftp://x/y\n  \nhttp://b.example/2\nhttps://a.example/1"})
+        pid = self.conn.execute("SELECT post_id FROM posts WHERE source='manual'").fetchone()[0]
+        urls = [r["url"] for r in self.conn.execute(
+            "SELECT url FROM links WHERE post_id=? ORDER BY id", (pid,))]
+        self.assertEqual(sorted(urls), ["http://b.example/2", "https://a.example/1", "https://t.example/x"])
+        srcs = {r["source"] for r in self.conn.execute("SELECT source FROM links WHERE post_id=?", (pid,))}
+        self.assertEqual(srcs, {"manual"})
+
+    def test_manual_card_label_no_vk_link(self):
+        self._post({"text": "zzmarker"})
+        pid = self.conn.execute("SELECT post_id FROM posts WHERE source='manual'").fetchone()[0]
+        html = self.client.get("/").text
+        card = html.split('id="post-%d"' % pid)[1].split("</article>")[0]
+        self.assertIn("manual", card)
+        self.assertNotIn("open on VK", card)
+        other = html.split('id="post-%d"' % self.posts[0].post_id)
+        self.assertIn("open on VK", other[1].split("</article>")[0])
+
+    def test_manual_post_in_game_filter(self):
+        self._post({"text": "#herotherside@beingadik manual note"})
+        pid = self.conn.execute("SELECT post_id FROM posts WHERE source='manual'").fetchone()[0]
+        self.assertEqual(self._manual_count(), 1)
+        html = self.client.get("/?game=herotherside").text
+        self.assertIn('id="post-%d"' % pid, html)
+        self.assertNotIn('id="post-%d"' % pid, self.client.get("/?game=artemis").text)
+
+    def test_manual_db_failure_removes_files(self):
+        client = TestClient(make_app(self.data), raise_server_exceptions=False)
+        with mock.patch("app.db.insert_manual_post", side_effect=RuntimeError("boom")):
+            r = client.post("/add/manual", data={"text": "x"},
+                            files=[("images", ("a.png", PNG, "image/png"))],
+                            follow_redirects=False)
+        self.assertEqual(r.status_code, 500)
+        self.assertEqual(list((self.data / "images" / "manual").glob("*")), [])
+        self.assertEqual(self._manual_count(), 0)

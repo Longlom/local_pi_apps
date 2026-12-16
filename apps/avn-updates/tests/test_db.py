@@ -176,3 +176,34 @@ class SourceTests(unittest.TestCase):
         row = conn.execute("SELECT text, source FROM posts WHERE post_id=5").fetchone()
         self.assertEqual((row["text"], row["source"]), ("keep me", "wall"))
         db.connect(self.path).close()  # idempotent
+
+
+class ManualPostTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.conn = db.connect(Path(self.tmp.name) / "t.db")
+        self.addCleanup(self.conn.close)
+
+    def test_manual_ids_negative_and_decreasing(self):
+        db.upsert_post(self.conn, make_post(5), 100)
+        self.assertEqual(db.next_manual_id(self.conn), -1)
+        a = db.insert_manual_post(self.conn, "one", [], [], 100)
+        b = db.insert_manual_post(self.conn, "two", [], [], 101)
+        self.assertEqual((a, b), (-1, -2))
+        self.assertEqual(db.next_manual_id(self.conn), -3)
+
+    def test_insert_manual_post_rows(self):
+        pid = db.insert_manual_post(
+            self.conn, "hi", ["https://a.b/c"],
+            [("manual/-1_0.png", 3, 4), ("manual/-1_1.jpg", None, None)], 500)
+        row = self.conn.execute("SELECT * FROM posts WHERE post_id=?", (pid,)).fetchone()
+        self.assertEqual((row["owner_id"], row["date"], row["vk_url"], row["source"], row["status"]),
+                         (0, 500, "", "manual", "new"))
+        ims = self.conn.execute("SELECT * FROM images ORDER BY position").fetchall()
+        self.assertEqual([(i["position"], i["kind"], i["vk_url"], i["local_path"], i["downloaded_at"])
+                          for i in ims],
+                         [(0, "upload", "", "manual/-1_0.png", 500), (1, "upload", "", "manual/-1_1.jpg", 500)])
+        lk = self.conn.execute("SELECT url, source FROM links").fetchall()
+        self.assertEqual([(l["url"], l["source"]) for l in lk], [("https://a.b/c", "manual")])
+        self.assertIsNone(db.max_post_id(self.conn))

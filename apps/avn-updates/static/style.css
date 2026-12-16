@@ -33,3 +33,6 @@ footer { text-align: center; opacity: .6; font-size: 13px; padding: 16px; }
 .addpost h3 { margin: 0 0 6px; font-size: 15px; }
 .addpost form { display: flex; gap: 6px; }
 .addpost input[type=text] { flex: 1; min-width: 0; }
+.addpost .addpost-write form { flex-direction: column; }
+.addpost textarea { width: 100%; box-sizing: border-box; font: inherit; }
+.badge { padding: 0 6px; border-radius: 4px; background: #444; font-size: 12px; }

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 
+import addpost
 from addpost import parse_post_link
 
 
@@ -25,3 +26,13 @@ class ParseLinkTests(unittest.TestCase):
                     "https://vk.ru/wall-192514672_5x",
                     "", "hello"):
             self.assertIsNone(parse_post_link(url), url)
+
+
+class ImageExtTest(unittest.TestCase):
+    def test_image_ext(self):
+        self.assertEqual(addpost.image_ext(b"\xff\xd8\xff\xe0abc"), "jpg")
+        self.assertEqual(addpost.image_ext(b"\x89PNG\r\n\x1a\nxx"), "png")
+        self.assertEqual(addpost.image_ext(b"RIFF\x00\x00\x00\x00WEBPVP8 "), "webp")
+        self.assertIsNone(addpost.image_ext(b"GIF89a"))
+        self.assertIsNone(addpost.image_ext(b"not an image"))
+        self.assertIsNone(addpost.image_ext(b""))
