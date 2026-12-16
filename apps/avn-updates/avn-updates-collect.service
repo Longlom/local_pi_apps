@@ -1,0 +1,10 @@
+[Unit]
+Description=AVN updates VK post collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/rasp/apps/avn-updates
+ExecStart=/opt/rasp/apps/avn-updates/run-collect.sh
+TimeoutStartSec=15min
