@@ -246,3 +246,60 @@ class AppTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AddLinkTests(unittest.TestCase):
+    setUp = AppTest.setUp
+
+    def post_link(self, url):
+        return self.client.post("/add/link", data={"url": url}, follow_redirects=False)
+
+    def test_bad_url(self):
+        r = self.post_link("https://evil.com/wall-192514672_5")
+        self.assertEqual(r.status_code, 303)
+        self.assertIn("added=link_bad", r.headers["location"])
+
+    def test_existing(self):
+        pid = self.posts[0].post_id
+        with mock.patch("app.subprocess.run") as run:
+            r = self.post_link("https://vk.ru/wall-192514672_%d" % pid)
+        run.assert_not_called()
+        self.assertIn("added=link_exists", r.headers["location"])
+        self.assertIn("status=all", r.headers["location"])
+        self.assertIn("#post-%d" % pid, r.headers["location"])
+
+    def test_subprocess_codes(self):
+        for code, key in ((0, "link_added"), (3, "link_notfound"), (4, "link_busy"),
+                          (1, "link_error"), (9, "link_error")):
+            with mock.patch("app.subprocess.run",
+                            return_value=mock.Mock(returncode=code)) as run:
+                r = self.post_link("https://vk.ru/wall-192514672_999999")
+            self.assertIn("added=" + key, r.headers["location"], code)
+            args, kw = run.call_args
+            self.assertEqual(args[0][-2:], ["--post", "999999"])
+            self.assertEqual(kw["timeout"], 90)
+        self.assertIn("#post-999999", r.headers["location"] + "#post-999999")
+
+    def test_added_redirect_anchors_post(self):
+        with mock.patch("app.subprocess.run", return_value=mock.Mock(returncode=0)):
+            r = self.post_link("https://vk.ru/wall-192514672_999999")
+        self.assertTrue(r.headers["location"].endswith("#post-999999"))
+
+    def test_timeout(self):
+        import subprocess
+        with mock.patch("app.subprocess.run",
+                        side_effect=subprocess.TimeoutExpired("x", 90)):
+            r = self.post_link("https://vk.ru/wall-192514672_999999")
+        self.assertIn("added=link_error", r.headers["location"])
+
+    def test_message_shown_and_no_echo(self):
+        html = self.client.get("/?added=link_bad").text
+        self.assertIn("banner", html)
+        self.assertIn("Not a beingadik post link", html)
+        html = self.client.get("/?added=<script>x</script>").text
+        self.assertNotIn("<script>x", html)
+
+    def test_panel_present(self):
+        html = self.client.get("/").text
+        self.assertIn('class="addpost"', html)
+        self.assertIn('action="/add/link"', html)

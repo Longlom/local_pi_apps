@@ -10,7 +10,8 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import db
-from collector import LoginExpired, VkError, run_once, vk_error_code, scrub
+from collector import (LoginExpired, VkError, fetch_one, parse_inline_post, run_once,
+                       scrub, vk_error_code)
 from extract import parse_post
 from images import download_image
 from lock import ProfileBusy, lock_holder, profile_lock
@@ -256,3 +257,52 @@ class ImageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def page_html(items):
+    body = json.dumps({"method": "wall.getById", "request": {}, "version": "5.291",
+                       "response": {"items": items, "profiles": [], "groups": []}},
+                      separators=(",", ":"))
+    return "<html><script>window.x=1;preload(%s);</script></html>" % body
+
+
+def post_item():
+    return json.loads((FIX / "post_page_item.json").read_text(encoding="utf-8"))
+
+
+class SinglePostTests(Base):
+    def test_parse_inline_post(self):
+        item = post_item()
+        got = parse_inline_post(page_html([item]))
+        self.assertEqual(got["items"][0]["id"], item["id"])
+        self.assertEqual(parse_inline_post(page_html([]))["items"], [])
+        self.assertIsNone(parse_inline_post("<html>nothing {\"method\":\"wall.get\"}</html>"))
+
+    def test_fetch_one_saves_link_source(self):
+        item = post_item()
+        calls = []
+
+        def fetch(pid):
+            calls.append(pid)
+            return page_html([item])
+
+        res = fetch_one(self.conn, item["id"], fetch, lambda: 1_000_000,
+                        self.ok_dl, self.dir / "img")
+        self.assertEqual(res, "added")
+        row = self.conn.execute("SELECT source FROM posts WHERE post_id=?", (item["id"],)).fetchone()
+        self.assertEqual(row["source"], "link")
+        self.assertTrue(self.downloads)
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0], 0)
+        res = fetch_one(self.conn, item["id"], fetch, lambda: 1_000_000,
+                        self.ok_dl, self.dir / "img")
+        self.assertEqual(res, "exists")
+        self.assertEqual(calls, [item["id"]])  # exists: no second fetch
+
+    def test_fetch_one_notfound(self):
+        res = fetch_one(self.conn, 5, lambda pid: page_html([]), lambda: 1,
+                        self.ok_dl, self.dir / "img")
+        self.assertEqual(res, "notfound")
+        res = fetch_one(self.conn, 5, lambda pid: "<html></html>", lambda: 1,
+                        self.ok_dl, self.dir / "img")
+        self.assertEqual(res, "notfound")
+        self.assertEqual(self.count(), 0)

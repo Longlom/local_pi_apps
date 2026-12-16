@@ -127,3 +127,52 @@ class DbTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SourceTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "t.sqlite"
+
+    def test_max_post_id_ignores_link_and_manual(self):
+        conn = db.connect(self.path)
+        self.addCleanup(conn.close)
+        db.upsert_post(conn, make_post(100), 1)
+        db.upsert_post(conn, make_post(200), 1, source="link")
+        db.upsert_post(conn, make_post(300, pinned=True), 1)
+        self.assertEqual(db.max_post_id(conn), 100)
+        conn2 = db.connect(Path(self.tmp.name) / "u.sqlite")
+        self.addCleanup(conn2.close)
+        db.upsert_post(conn2, make_post(50), 1, source="link")
+        self.assertIsNone(db.max_post_id(conn2))
+
+    def test_source_set_on_insert_only(self):
+        conn = db.connect(self.path)
+        self.addCleanup(conn.close)
+        db.upsert_post(conn, make_post(7), 1, source="link")
+        db.upsert_post(conn, make_post(7), 2)
+        row = conn.execute("SELECT source FROM posts WHERE post_id=7").fetchone()
+        self.assertEqual(row["source"], "link")
+
+    def test_connect_migrates_source_column(self):
+        import sqlite3
+        old = sqlite3.connect(str(self.path))
+        old.executescript("""
+            CREATE TABLE posts (post_id INTEGER PRIMARY KEY, owner_id INTEGER NOT NULL,
+              date INTEGER NOT NULL, text TEXT NOT NULL DEFAULT '', vk_url TEXT NOT NULL,
+              likes INTEGER NOT NULL DEFAULT 0, views INTEGER NOT NULL DEFAULT 0,
+              reposts INTEGER NOT NULL DEFAULT 0, comments INTEGER NOT NULL DEFAULT 0,
+              is_repost INTEGER NOT NULL DEFAULT 0, is_pinned INTEGER NOT NULL DEFAULT 0,
+              status TEXT NOT NULL DEFAULT 'new', note TEXT, first_seen INTEGER NOT NULL,
+              last_seen INTEGER NOT NULL, raw_json TEXT NOT NULL DEFAULT '');
+            INSERT INTO posts (post_id, owner_id, date, vk_url, first_seen, last_seen, text)
+              VALUES (5, -1, 10, 'u', 1, 1, 'keep me');
+        """)
+        old.commit()
+        old.close()
+        conn = db.connect(self.path)
+        self.addCleanup(conn.close)
+        row = conn.execute("SELECT text, source FROM posts WHERE post_id=5").fetchone()
+        self.assertEqual((row["text"], row["source"]), ("keep me", "wall"))
+        db.connect(self.path).close()  # idempotent

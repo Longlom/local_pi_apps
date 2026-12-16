@@ -73,6 +73,20 @@ class RunResult:
     error: Optional[str]
 
 
+def download_pending(conn, now: Callable[[], int], download: Callable[[str, Path], bool],
+                     images_dir: Path) -> int:
+    images_new = 0
+    for row in db.pending_images(conn, now()):
+        try:
+            rel = "%d/%d.jpg" % (row["post_id"], row["position"])
+            if download(row["vk_url"], images_dir / rel):
+                db.mark_image_downloaded(conn, row["id"], rel, now())
+                images_new += 1
+        except Exception as e:  # noqa: BLE001
+            _log_error("image download", e)
+    return images_new
+
+
 def run_once(conn, fetcher_factory: Callable[[], ContextManager], now: Callable[[], int],
              download: Callable[[str, Path], bool], images_dir: Path) -> RunResult:
     run_id = db.start_run(conn, now())
@@ -104,15 +118,7 @@ def run_once(conn, fetcher_factory: Callable[[], ContextManager], now: Callable[
         for item in sorted(to_save, key=lambda it: it["id"]):  # oldest first: partial commit = prefix
             if db.upsert_post(conn, parse_post(item), now()):
                 posts_new += 1
-        images_new = 0
-        for row in db.pending_images(conn, now()):
-            try:
-                rel = "%d/%d.jpg" % (row["post_id"], row["position"])
-                if download(row["vk_url"], images_dir / rel):
-                    db.mark_image_downloaded(conn, row["id"], rel, now())
-                    images_new += 1
-            except Exception as e:  # noqa: BLE001
-                _log_error("image download", e)
+        images_new = download_pending(conn, now, download, images_dir)
         error = "gap_possible" if gap else None
         if pages >= MAX_PAGES and paging.should_load_more(last_page, last_id, 0, MAX_PAGES):
             error = "gap_possible"
@@ -176,6 +182,38 @@ def parse_inline_wall(html: str) -> Optional[dict]:
     return None
 
 
+def parse_inline_post(html: str) -> Optional[dict]:
+    """The `response` object of the wall.getById preload embedded in a post page."""
+    idx = html.find('{"method":"wall.getById"')
+    if idx == -1:
+        return None
+    obj = _balanced_object(html, idx)
+    if not obj:
+        return None
+    try:
+        data = json.loads(obj)
+    except ValueError:
+        return None
+    resp = data.get("response") if isinstance(data, dict) else None
+    if isinstance(resp, dict) and isinstance(resp.get("items"), list):
+        return resp
+    return None
+
+
+def fetch_one(conn, post_id: int, fetch_html: Callable[[int], str], now: Callable[[], int],
+              download: Callable[[str, Path], bool], images_dir: Path) -> str:
+    """Add a single post by id. Returns "added", "exists" or "notfound"."""
+    if db.has_post(conn, post_id):
+        return "exists"
+    resp = parse_inline_post(fetch_html(post_id))
+    items = resp["items"] if resp else []
+    if not items or items[0].get("id") != post_id or items[0].get("owner_id") != config.OWNER_ID:
+        return "notfound"
+    db.upsert_post(conn, parse_post(items[0]), now(), source="link")
+    download_pending(conn, now, download, images_dir)
+    return "added"
+
+
 class PlaywrightFetcher:
     def __init__(self) -> None:
         self._pw = None
@@ -223,6 +261,15 @@ class PlaywrightFetcher:
         except Exception:  # noqa: BLE001
             pass
 
+    def post_html(self, post_id: int) -> str:
+        self._page.goto("https://vk.ru/wall%d_%d" % (config.OWNER_ID, post_id),
+                        wait_until="domcontentloaded")
+        try:
+            self._page.wait_for_load_state("networkidle", timeout=20000)
+        except Exception:  # noqa: BLE001
+            pass
+        return self._page.content()
+
     def pages(self) -> Iterator[list]:
         page = self._page
         page.goto(config.GROUP_URL, wait_until="domcontentloaded")
@@ -258,7 +305,42 @@ class PlaywrightFetcher:
             seen += 1
 
 
+def main_post(post_id: int) -> int:
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    conn = db.connect(config.DB_PATH)
+    try:
+        with profile_lock(config.LOCK_PATH, "collector"):
+            with PlaywrightFetcher() as fetcher:
+                res = fetch_one(conn, post_id, fetcher.post_html, lambda: int(time.time()),
+                                download_image, config.IMAGES_DIR)
+    except ProfileBusy:
+        print("post %d busy" % post_id, flush=True)
+        return 4
+    except Exception as e:  # noqa: BLE001
+        _log_error("post fetch error", e)
+        print("post %d error" % post_id, flush=True)
+        return 1
+    finally:
+        conn.close()
+    if res == "notfound":
+        print("post %d notfound" % post_id, flush=True)
+        return 3
+    n = 0
+    if res == "added":
+        c = db.connect(config.DB_PATH)
+        try:
+            n = c.execute("SELECT COUNT(*) FROM images WHERE post_id=?", (post_id,)).fetchone()[0]
+        finally:
+            c.close()
+    print("post %d %s images=%d" % (post_id, res, n), flush=True)
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "--post":
+        if not sys.argv[2].isdigit():
+            return 1
+        return main_post(int(sys.argv[2]))
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
     conn = db.connect(config.DB_PATH)
     try:

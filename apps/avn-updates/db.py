@@ -25,7 +25,8 @@ CREATE TABLE IF NOT EXISTS posts (
     note TEXT,
     first_seen INTEGER NOT NULL,
     last_seen INTEGER NOT NULL,
-    raw_json TEXT NOT NULL DEFAULT ''
+    raw_json TEXT NOT NULL DEFAULT '',
+    source TEXT NOT NULL DEFAULT 'wall'
 );
 CREATE TABLE IF NOT EXISTS images (
     id INTEGER PRIMARY KEY,
@@ -67,32 +68,37 @@ def connect(path: Path) -> sqlite3.Connection:
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
+    cols = [r["name"] for r in conn.execute("PRAGMA table_info(posts)")]
+    if "source" not in cols:
+        conn.execute("ALTER TABLE posts ADD COLUMN source TEXT NOT NULL DEFAULT 'wall'")
     return conn
 
 
 def max_post_id(conn: sqlite3.Connection) -> int | None:
-    row = conn.execute("SELECT MAX(post_id) FROM posts WHERE is_pinned=0").fetchone()
+    row = conn.execute(
+        "SELECT MAX(post_id) FROM posts WHERE is_pinned=0 AND source='wall'").fetchone()
     if row[0] is not None:
         return row[0]
-    return conn.execute("SELECT MAX(post_id) FROM posts").fetchone()[0]
+    return conn.execute("SELECT MAX(post_id) FROM posts WHERE source='wall'").fetchone()[0]
 
 
 def has_post(conn: sqlite3.Connection, post_id: int) -> bool:
     return conn.execute("SELECT 1 FROM posts WHERE post_id=?", (post_id,)).fetchone() is not None
 
 
-def upsert_post(conn: sqlite3.Connection, p: ParsedPost, now: int) -> bool:
-    """Insert or refresh a post; status and note are never touched. True if new."""
+def upsert_post(conn: sqlite3.Connection, p: ParsedPost, now: int, source: str = "wall") -> bool:
+    """Insert or refresh a post; status, note and source are never touched on update.
+    True if new."""
     conn.execute("BEGIN")
     try:
         is_new = not has_post(conn, p.post_id)
         if is_new:
             conn.execute(
                 "INSERT INTO posts (post_id, owner_id, date, text, vk_url, likes, views,"
-                " reposts, comments, is_repost, is_pinned, first_seen, last_seen, raw_json)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " reposts, comments, is_repost, is_pinned, first_seen, last_seen, raw_json, source)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (p.post_id, p.owner_id, p.date, p.text, p.vk_url, p.likes, p.views,
-                 p.reposts, p.comments, int(p.is_repost), int(p.is_pinned), now, now, p.raw_json),
+                 p.reposts, p.comments, int(p.is_repost), int(p.is_pinned), now, now, p.raw_json, source),
             )
         else:
             conn.execute(

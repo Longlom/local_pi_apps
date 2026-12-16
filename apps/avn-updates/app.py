@@ -18,6 +18,7 @@ from markupsafe import Markup, escape
 from urllib.parse import urlencode
 
 import config
+import addpost
 import db
 import games
 from extract import trim_url
@@ -28,6 +29,17 @@ MSK = ZoneInfo("Europe/Moscow")
 MAX_POSTS = 200
 VIEWS = ("new", "used", "skipped", "all")
 LOGIN_ERRORS = ("login_expired", "no_wall_data")
+ADDED_MESSAGES = {
+    "link_added": ("ok", "Post added."),
+    "link_exists": ("ok", "That post is already in the list."),
+    "link_notfound": ("warn", "Post not found, or no access to it."),
+    "link_busy": ("warn", "Browser is busy (collect or login running). Try again in a minute."),
+    "link_error": ("warn", "Could not fetch the post. Try again later."),
+    "link_bad": ("warn", "Not a beingadik post link."),
+    "manual_added": ("ok", "Post added."),
+    "manual_bad": ("warn", "Post not saved: add text or a valid image (jpg, png, webp, up to 10 MB each)."),
+}
+LINK_RESULTS = {0: "link_added", 3: "link_notfound", 4: "link_busy"}
 URL_RE = re.compile(r"https?://(?:(?!&lt;|&gt;|&#34;)[^\s<])+")
 
 
@@ -120,7 +132,7 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
 
     @app.get("/")
     def index(request: Request, q: str = "", status: str = "new",
-              game: str = ""):
+              game: str = "", added: str = ""):
         if status not in VIEWS:
             status = "new"
         t = now()
@@ -169,6 +181,7 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
             "gap_possible": gap_possible,
             "last_ok": fmt_when(ok_ts, t) if ok_ts is not None else None,
             "images_size": images_size(),
+            "added_msg": ADDED_MESSAGES.get(added),
         }
         return templates.TemplateResponse(request, "index.html", ctx)
 
@@ -181,6 +194,31 @@ def make_app(data_dir: Path, now: Callable[[], float] = time.time) -> FastAPI:
         finally:
             conn.close()
         return back(q, view if view in VIEWS else "new", game)
+
+    def added_redirect(key: str, post_id: Optional[int] = None) -> RedirectResponse:
+        if post_id is not None and key in ("link_added", "link_exists"):
+            return RedirectResponse("/?status=all&added=%s#post-%d" % (key, post_id),
+                                    status_code=303)
+        return RedirectResponse("/?added=%s" % key, status_code=303)
+
+    @app.post("/add/link")
+    def add_link(url: str = Form("")):
+        post_id = addpost.parse_post_link(url)
+        if post_id is None:
+            return added_redirect("link_bad")
+        conn = db.connect(db_path)
+        try:
+            exists = db.has_post(conn, post_id)
+        finally:
+            conn.close()
+        if exists:
+            return added_redirect("link_exists", post_id)
+        try:
+            proc = subprocess.run([sys.executable, "collector.py", "--post", str(post_id)],
+                                  cwd=str(APP_DIR), timeout=90, stdin=subprocess.DEVNULL)
+        except (subprocess.TimeoutExpired, OSError):
+            return added_redirect("link_error")
+        return added_redirect(LINK_RESULTS.get(proc.returncode, "link_error"), post_id)
 
     @app.post("/collect")
     def collect():

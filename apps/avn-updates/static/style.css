@@ -26,3 +26,10 @@ main { max-width: 720px; margin: 0 auto; padding: 12px; }
 .actions { display: flex; gap: 8px; }
 footer { text-align: center; opacity: .6; font-size: 13px; padding: 16px; }
 .filters { flex-wrap: wrap; align-items: center; }
+.banner.green { background: #1f5a2e; }
+.addpost { max-width: 720px; margin: 8px auto 0; padding: 0 12px; }
+.addpost summary { cursor: pointer; padding: 6px 0; }
+.addpost section { margin: 6px 0 12px; }
+.addpost h3 { margin: 0 0 6px; font-size: 15px; }
+.addpost form { display: flex; gap: 6px; }
+.addpost input[type=text] { flex: 1; min-width: 0; }

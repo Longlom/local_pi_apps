@@ -1,0 +1,365 @@
+{
+ "inner_type": "wall_wallpost",
+ "donut": {
+  "is_donut": false
+ },
+ "comments": {
+  "can_post": 1,
+  "can_view": 1,
+  "count": 49
+ },
+ "marked_as_ads": 0,
+ "activity": {
+  "comments": [
+   {
+    "id": 111300,
+    "from_id": 24816891,
+    "date": 1797287510,
+    "text": "🏆 Лучшая новинка - Stellar Overdrive \n🏆 Лучший мужской персонаж - Дерек чёт скатился в последнем дополнении, поэтому пускай будет гг из Clown Squad \n🏆 Лучшая 18+ сцена - хммм пусть будет сцена с Джес из Ripples \n🏆 Самая смешная сцена - сцена перед экзаменом из Clown squad \n🏆 Лучшая анимация - ECHOES OF 2990 после реворка приятно удивила \n🏆 Лучший текст - читаю в оригинале поэтому не могу оценить всю прелесть текста, но если брать те которые не было больно читать или я не мотал то пусть будет Ripples, всё атки там интересный сюжет и не желательно пропускать диалоги\n🏆 Самый недооценённый проект - Ну пусть будет After the fall, нечасто встретишь хороший постапокалипсис с зомби\n🏆 Лучшее визуальное оформление - Etlina's Principle чувак просто монстр по части визуала\n🏆 Лучший разработчик - Lazy Monkey, потому что он просто стабилен, ни скандалов, ни срания в уши, ни тебе \"я художник я так вижу\" чувак просто молча и стабильно выдаёт по 4-5 глав в год, легенда!\n🏆 Лучшая драматическая сцена - монолог гг из clown squad о своей бесполезности\n🏆 Главное разочарование - даже не знаю, в этмо году как по мне обосрались все крупные разрабы, но к этмоу уже давно все привыкли но особенно выбесил Wild cats с обновлением которое вышло обычным пердежом с буквально 0 контента и важных событий\n🏆 Самая романтическая сцена - сцена из Ripples где гг обещает Дженни спасти её. \n🏆 Самый переоценённый проект - BADiK, я не знаю как у вас но мне уже настоебенило ослиное упрямство Кейка и его отказ менять хоть что то в игре, хотя его об этом просят уже годами\n🏆 Лучшая завершённая игра или сезон - ну пускай будут PaleCarnations\n🏆 Лучший женский персонаж - Вани из CrossRealms без вопросов\n🏆 Лучшая игра - если брать этот год то ECHOES OF 2990",
+    "post_id": 111295,
+    "owner_id": -192514672,
+    "parents_stack": [],
+    "likes": {
+     "can_like": 1,
+     "count": 3,
+     "user_likes": 0,
+     "can_like_by_group": 0,
+     "group_liked": false
+    },
+    "thread": {
+     "count": 2,
+     "next_from": "next/0//0"
+    }
+   }
+  ],
+  "post_author_id": -192514672,
+  "type": "comments",
+  "discriminator": "reply"
+ },
+ "compact_attachments_before_cut": 0,
+ "type": "post",
+ "carousel_offset": 0,
+ "attachments": [
+  {
+   "type": "photo",
+   "photo": {
+    "album_id": -7,
+    "date": 1797275106,
+    "id": 457281472,
+    "owner_id": -192514672,
+    "thumb_hash": "CwgKDIIDiLh7lWiVh4dSb1r3xg",
+    "sizes": [
+     {
+      "height": 40,
+      "type": "s",
+      "width": 72,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=72x0"
+     },
+     {
+      "height": 90,
+      "type": "m",
+      "width": 160,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=160x0"
+     },
+     {
+      "height": 360,
+      "type": "x",
+      "width": 640,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=640x0"
+     },
+     {
+      "height": 607,
+      "type": "y",
+      "width": 1080,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=1080x0"
+     },
+     {
+      "height": 720,
+      "type": "z",
+      "width": 1280,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=1280x0"
+     },
+     {
+      "height": 1080,
+      "type": "w",
+      "width": 1920,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=1920x0"
+     },
+     {
+      "height": 61,
+      "type": "o",
+      "width": 108,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=108x0"
+     },
+     {
+      "height": 135,
+      "type": "p",
+      "width": 240,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=240x0"
+     },
+     {
+      "height": 202,
+      "type": "q",
+      "width": 360,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=360x0"
+     },
+     {
+      "height": 304,
+      "type": "r",
+      "width": 540,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg&cs=540x0"
+     },
+     {
+      "height": 1080,
+      "type": "base",
+      "width": 1920,
+      "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg"
+     }
+    ],
+    "text": "",
+    "user_id": 100,
+    "web_view_token": "9a419ef075d95a566c",
+    "has_tags": false,
+    "orig_photo": {
+     "height": 1080,
+     "type": "base",
+     "url": "https://sun9-77.userapi.com/s/v1/ig2/qPDlQaSo0-yyEv4JdWZ2IsME7912xAplnzNMrGWB6XmgOIcuAOloiezRmTOtzlncELEAThQvskqNtWFRF3hafkL9B6VtSA.jpg?quality=95&crop=0,0,1920,1080&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=-67NMrV2-aFrpq2ItciXXKKH5SytXBCn4obaSde7ZTg",
+     "width": 1920
+    }
+   },
+   "style": "full"
+  },
+  {
+   "type": "photo",
+   "photo": {
+    "album_id": -7,
+    "date": 1797275106,
+    "id": 457281473,
+    "owner_id": -192514672,
+    "thumb_hash": "0wcKDIKidHZumIeQpWm2em+79g",
+    "sizes": [
+     {
+      "height": 40,
+      "type": "s",
+      "width": 72,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=72x0"
+     },
+     {
+      "height": 90,
+      "type": "m",
+      "width": 160,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=160x0"
+     },
+     {
+      "height": 360,
+      "type": "x",
+      "width": 640,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=640x0"
+     },
+     {
+      "height": 607,
+      "type": "y",
+      "width": 1080,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=1080x0"
+     },
+     {
+      "height": 720,
+      "type": "z",
+      "width": 1280,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=1280x0"
+     },
+     {
+      "height": 1080,
+      "type": "w",
+      "width": 1920,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=1920x0"
+     },
+     {
+      "height": 61,
+      "type": "o",
+      "width": 108,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=108x0"
+     },
+     {
+      "height": 135,
+      "type": "p",
+      "width": 240,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=240x0"
+     },
+     {
+      "height": 202,
+      "type": "q",
+      "width": 360,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=360x0"
+     },
+     {
+      "height": 304,
+      "type": "r",
+      "width": 540,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o&cs=540x0"
+     },
+     {
+      "height": 1080,
+      "type": "base",
+      "width": 1920,
+      "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o"
+     }
+    ],
+    "text": "",
+    "user_id": 100,
+    "web_view_token": "ec0b7272fee8ab20a3",
+    "has_tags": false,
+    "orig_photo": {
+     "height": 1080,
+     "type": "base",
+     "url": "https://sun9-65.userapi.com/s/v1/ig2/va0DiHLqORqV7XViXORWmmobCDbDpuBG4uFSCHBJel64kVBEnvF-2Gicyf4tvTIiov6jKevcSpx5MYQxFR_u8Qk9.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=h0849Rk1fxE_OVCA5Ldho_A84c7oPZ1aRQP5iXEQ18o",
+     "width": 1920
+    }
+   },
+   "style": "full"
+  },
+  {
+   "type": "photo",
+   "photo": {
+    "album_id": -7,
+    "date": 1797275106,
+    "id": 457281474,
+    "owner_id": -192514672,
+    "thumb_hash": "iPcFBIAEmWl6iIeEeHrHcDcKVg",
+    "sizes": [
+     {
+      "height": 40,
+      "type": "s",
+      "width": 72,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=72x0"
+     },
+     {
+      "height": 90,
+      "type": "m",
+      "width": 160,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=160x0"
+     },
+     {
+      "height": 360,
+      "type": "x",
+      "width": 640,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=640x0"
+     },
+     {
+      "height": 607,
+      "type": "y",
+      "width": 1080,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=1080x0"
+     },
+     {
+      "height": 720,
+      "type": "z",
+      "width": 1280,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=1280x0"
+     },
+     {
+      "height": 1080,
+      "type": "w",
+      "width": 1920,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=1920x0"
+     },
+     {
+      "height": 61,
+      "type": "o",
+      "width": 108,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=108x0"
+     },
+     {
+      "height": 135,
+      "type": "p",
+      "width": 240,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=240x0"
+     },
+     {
+      "height": 202,
+      "type": "q",
+      "width": 360,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=360x0"
+     },
+     {
+      "height": 304,
+      "type": "r",
+      "width": 540,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ&cs=540x0"
+     },
+     {
+      "height": 1080,
+      "type": "base",
+      "width": 1920,
+      "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ"
+     }
+    ],
+    "text": "",
+    "user_id": 100,
+    "web_view_token": "5667957bd6d77dd183",
+    "has_tags": false,
+    "orig_photo": {
+     "height": 1080,
+     "type": "base",
+     "url": "https://sun9-52.userapi.com/s/v1/ig2/yFbTrdV11_wv4bX9DEkmEw5NPQY4N6StHExPe1WalSiJVYpOrqKkGyWhtsjfebDGVp8M_qBcCc6_fCYd4RqrTmtE.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=S7CPkQS-Y4hfPQNfJZzuR7zF3zhlWlJaWlorW3s14lQ",
+     "width": 1920
+    }
+   },
+   "style": "full"
+  }
+ ],
+ "attachments_meta": {
+  "primary_mode": "carousel",
+  "carousel_ratio": 1.777778,
+  "carousel_layout": "wide",
+  "ratio": 1.777778
+ },
+ "date": 1797275156,
+ "from_id": -192514672,
+ "header": {
+  "photo": {
+   "source_id": -192514672
+  },
+  "title": {
+   "source_id": -192514672
+  },
+  "descriptions": []
+ },
+ "id": 111295,
+ "is_favorite": false,
+ "likes": {
+  "can_like": 1,
+  "count": 60,
+  "user_likes": 0,
+  "can_publish": 0,
+  "repost_disabled": false
+ },
+ "reaction_set_id": "reactions",
+ "reactions": {
+  "count": 60,
+  "items": [
+   {
+    "id": 0,
+    "count": 60
+   }
+  ]
+ },
+ "badges": {
+  "type": 11,
+  "id": 111295,
+  "owner_id": -192514672
+ },
+ "owner_id": -192514672,
+ "post_source": {
+  "type": "api"
+ },
+ "post_type": "post",
+ "reposts": {
+  "count": 0,
+  "user_reposted": 0
+ },
+ "text": "#vnblog_awards@beingadik\n\n⚡ vnBlog Awards 2026: анонс\n\nДрузья, 2026 год подходит к концу, и по традиции пора подвести итоги года в нашем любимом жанре!\n\nКак это будет:\n• Этап 1: каждый день, начиная с завтра, в 18:00 МСК выходит один пост с номинацией из списка ниже. Вы предлагаете кандидатов для этой номинации под его постом в комментариях и ставите лайки, чтобы поддержать кандидата(ов). Пятёрка лидеров по лайкам проходит дальше.\n• Этап 2: финальный опрос по каждой номинации из топ-5 Этапа 1 для определения победителя.\n\nНоминации (если наберётся достаточно кандидатов):\n• Лучшая новинка\n• Лучший мужской персонаж\n• Лучшая 18+ сцена\n• Самая смешная сцена\n• Лучшая анимация\n• Лучший текст\n• Самый недооценённый проект\n• Лучшее визуальное оформление\n• Лучший разработчик\n• Лучшая драматическая сцена\n• Главное разочарование\n• Самая романтическая сцена\n• Самый переоценённый проект\n• Лучшая завершённая игра или сезон\n• Лучший женский персонаж\n• Лучшая игра\n• Любая другая номинация, которая наберет поддержку в виде лайков под этим постом.\n\nПролистайте карусель вложений в посте, чтобы увидеть правила. \n\nВсе посты конкурса: #vnblog_awards@beingadik\n\n👑 Итоги прошлых лет\n• [https://vk.com/beingadik/vnblog_awards|2025-2022]\n• [https://vk.com/beingadik/year_summary|2021] \n\n--\n#norepost",
+ "views": {
+  "count": 6017
+ }
+}

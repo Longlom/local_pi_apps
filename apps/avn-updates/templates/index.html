@@ -72,6 +72,21 @@
 {% if problem %}<div class="banner yellow">Collector problem: {{ problem.error }} (last OK run {{ problem.last_ok }})</div>{% endif %}
 {% if gap_possible %}<div class="banner yellow">A collect in the last 24 h may have missed posts (gap_possible)</div>{% endif %}
 
+{% if added_msg %}<div class="banner {{ 'green' if added_msg[0] == 'ok' else 'yellow' }}">{{ added_msg[1] }}</div>{% endif %}
+
+<details class="addpost">
+  <summary>Add post</summary>
+  <section class="addpost-link">
+    <h3>Paste link</h3>
+    <form method="post" action="/add/link">
+      <input type="text" name="url" placeholder="https://vk.ru/wall-192514672_123456" required>
+      <button type="submit">Add</button>
+    </form>
+  </section>
+  <section class="addpost-write">
+  </section>
+</details>
+
 <main>
   {% if truncated %}<p class="note">Showing newest {{ shown }} posts; more match.</p>{% endif %}
   {% if not posts %}<p class="note">No posts.</p>{% endif %}
